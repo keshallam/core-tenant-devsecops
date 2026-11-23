@@ -1,0 +1,676 @@
+/* ===========================
+   DCAMS DESIGN SYSTEM
+=========================== */
+
+:root{
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+
+    --sidebar:#0C162B;
+    --sidebar-2:#132447;
+    --sidebar-hover:#1B3260;
+    --sidebar-active:#2F6BFF;
+
+    /* UPDATED: warna aksen brand "CoreTenant" (cyan dari logo) */
+    --brand-accent:#22D3EE;
+    --brand-accent-dark:#0891B2;
+
+    --background:#F6F8FC;
+
+    --white:#FFFFFF;
+
+    --text:#0F172A;
+    --text-light:#64748B;
+
+    --border:#E5E7EB;
+
+    --danger:#EF4444;
+    --warning:#F59E0B;
+    --success:#22C55E;
+
+    --radius:18px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+
+    min-height:100%;
+
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    line-height:1.5;
+    background:var(--background);
+
+    color:var(--text);
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+.wrapper{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+/* ===========================
+        SIDEBAR
+=========================== */
+
+.sidebar{
+
+    width:215px;
+
+    background:var(--sidebar);
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    bottom:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow-y:auto;
+
+}
+
+/* ===========================
+        BRAND (LOGO + NAMA)
+=========================== */
+
+/* UPDATED: brand "CoreTenant" — logo lebih besar & ada glow tipis
+   cyan di belakangnya biar ikon 3D-nya lebih "hidup" di atas sidebar
+   gelap, bukan cuma nempel flat seperti logo lama */
+.sidebar-brand{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:20px 18px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.sidebar-logo{
+    width:45px;
+
+    height:45px;
+
+    object-fit:contain;
+
+    flex-shrink:0;
+
+    /* UPDATED: glow tipis cyan di belakang ikon, memanfaatkan warna
+       hexagon logo supaya ikonnya lebih menyatu dengan sidebar gelap */
+    filter:drop-shadow(0 0 8px rgba(34,211,238,.45));
+
+}
+
+.sidebar-brand h2{
+
+    color:white;
+
+    /* UPDATED: 16px -> 15px, letter-spacing sedikit supaya terasa
+       seperti wordmark, bukan judul halaman biasa */
+    font-size:15px;
+
+    font-weight:700;
+
+    letter-spacing:.2px;
+
+    margin:0;
+
+    line-height:1.2;
+
+}
+
+
+
+.sidebar-brand span{
+
+    color:#94A3B8;
+
+    font-size:11px;
+
+    letter-spacing:.2px;
+
+}
+
+.sidebar-section{
+
+    padding:7px;
+
+}
+
+.sidebar-title{
+
+    color:#64748B;
+    padding: 6px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+    text-transform:uppercase;
+
+}
+
+.sidebar-link{
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:12px 16px;
+
+    margin:4px 10px;
+    font-size: 12px;
+
+    border-radius:12px;
+
+    color:#D5DDF0;
+
+    transition:.25s;
+
+}
+
+.sidebar-link:hover{
+
+    background:rgba(255,255,255,.05);
+
+    color:#fff;
+
+}
+
+.sidebar-link.active{
+
+    background:rgba(255,255,255,.06);
+
+    border-left:none;
+
+    border-radius:12px;
+    font-size: 12px;
+
+    margin:4px 10px;
+
+    padding-left:16px;
+
+}
+
+.sidebar-link.active i{
+
+    color:#76A7FF;
+
+}
+
+.sidebar-link.active span{
+
+    color:#FFFFFF;
+
+    font-weight:600;
+
+}
+
+.sidebar-link::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:8px;
+    bottom:8px;
+
+    width:3px;
+
+    border-radius:6px;
+
+    background:transparent;
+
+    transition:.25s;
+
+}
+
+.sidebar-link.active::before{
+
+    background:#4F7DF3;
+
+}
+
+/* ===========================
+        SIDEBAR MENU
+=========================== */
+
+.sidebar-link i{
+
+    width:18px;
+
+    font-size:13px;
+
+    text-align:center;
+
+}
+
+.sidebar-profile{
+
+    margin-top:auto;
+
+    padding:16px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+.profile-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:12px;
+
+}
+
+.profile-card img{
+
+    width:28px;
+
+    height:28px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+.profile-card strong{
+
+    color:white;
+
+    display:block;
+
+    font-size:11px;
+
+}
+
+.profile-card span{
+
+    color:#94A3B8;
+
+    font-size:10px;
+
+}
+
+.logout-btn{
+
+    width:100%;
+
+    padding:7px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#db383882;
+
+    color:white;
+
+    font-weight:600;
+    font-size:11px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.logout-btn:hover{
+
+    background:#DC2626;
+
+}
+
+
+
+/* ===========================
+        MAIN CONTENT
+=========================== */
+
+.main-content{
+
+    margin-left:215px;
+
+    width:calc(100% - 215px);
+
+    min-height:100vh;
+
+}
+
+.page-content{
+
+    padding:1px 20px;
+
+}
+
+
+
+/* ===========================
+          TOPBAR
+=========================== */
+
+.topbar{
+
+    height:61px;
+
+    background:#fff;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 24px;
+
+    border-bottom:1px solid var(--border);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+}
+
+.topbar-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.menu-toggle{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#F1F5F9;
+
+    cursor:pointer;
+
+}
+
+.menu-toggle i{
+
+    font-size:20px;
+
+}
+
+.page-title h2{
+
+    margin:0;
+
+    font-size:16px;
+
+    font-weight:700;
+
+}
+
+.page-title span{
+
+    color:var(--text-light);
+
+    font-size:11px;
+
+}
+/* ===========================
+        SEARCH
+=========================== */
+
+.search-box{
+
+    width:100%;
+    max-width:300px;
+    height:42px;
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:0px 16px;
+
+    border-radius:14px;
+
+    background:#F8FAFC;
+
+    border:1px solid var(--border);
+
+}
+
+.search-box input{
+
+    width:100%;
+
+    border:none;
+
+    background:none;
+
+    outline:none;
+
+    font-size:14px;
+
+}
+
+
+
+/* ===========================
+      RIGHT SECTION
+=========================== */
+
+.topbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.icon-btn{
+
+    width:32px;
+
+    height:32px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#F8FAFC;
+
+    cursor:pointer;
+
+    position:relative;
+
+    transition:.25s;
+
+}
+
+.icon-btn:hover{
+
+    background:#E2E8F0;
+
+}
+
+.notif-dot{
+
+    width:7px;
+
+    height:7px;
+
+    background:#EF4444;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:10px;
+
+    right:11px;
+
+}
+
+.user-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.user-info img{
+
+    width:32px;
+
+    height:32px;
+
+    border-radius:50%;
+
+}
+
+.user-info strong{
+
+    display:block;
+
+    font-size:12px;
+
+}
+
+.user-info span{
+
+    color:#64748B;
+
+    font-size:11px;
+
+}
+
+.card-body strong{
+
+    font-size:15px;
+
+}
+
+.card-body small{
+
+    font-size:12px;
+
+}
+
+.table thead th{
+
+    font-size:13px;
+
+    font-weight:600;
+
+    padding:14px 18px;
+
+}
+
+.table tbody td{
+
+    font-size:13px;
+
+    padding:14px 18px;
+
+    vertical-align:middle;
+
+}
+
+.reminder-item{
+
+    padding:16px;
+
+    border:1px solid #EEF2F7;
+
+    border-radius:14px;
+
+    background:#F8FAFC;
+
+    margin-bottom:14px;
+
+}
+
+.reminder-item:last-child{
+
+    margin-bottom:0;
+
+}
+
+.reminder-item strong{
+
+    display:block;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#1E293B;
+
+}
+
+.reminder-item small{
+
+    display:block;
+
+    color:#64748B;
+
+    margin-top:4px;
+
+    margin-bottom:10px;
+
+    font-size:13px;
+
+}

@@ -1,0 +1,233 @@
+/* ====================================================================
+   REMINDER.CSS — halaman "Reminder Kontrak"
+   ====================================================================
+   File ini SENGAJA dipisah dari dashboard.css supaya cuma di-load di
+   halaman ini saja. Class yang dipakai (.stats-card, .stats-grid,
+   .tenant-card, .tenant-card-header, .dash-search, .table-filter,
+   .status-chip, .table-footer, .table-info, .table-pagination) SUDAH
+   ada semua di dashboard.css / design-system.css — file ini cuma
+   menambahkan class BARU yang belum ada di manapun:
+   .reminder-page, .reminder-page-header, .reminder-stats-grid,
+   .reminder-list-card, .reminder-page-grid, .reminder-page-item,
+   .reminder-page-empty, .reminder-filter-form.
+==================================================================== */
+
+.reminder-page{
+    margin-top:16px;
+    margin-bottom:24px;
+}
+
+.reminder-page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+}
+
+.reminder-page-header h2{
+    font-size:20px;
+    font-weight:700;
+    color:#0F172A;
+    margin:0;
+}
+
+.reminder-page-header p{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:4px;
+    font-size:12px;
+    color:#64748B;
+}
+
+.reminder-page-header p i{
+    font-size:10px;
+    color:#CBD5E1;
+}
+
+/* ---- ringkasan angka: reuse .stats-grid/.stats-card, cuma jarak
+   bawah ditambah supaya tidak mepet ke card daftar kontrak ---- */
+
+.reminder-stats-grid{
+    margin-bottom:16px;
+}
+
+/* ---- kartu pembungkus daftar kontrak: reuse .tenant-card ---- */
+
+.reminder-list-card{
+    padding-bottom:4px;
+}
+
+/* ---- form filter di toolbar: search + select sejajar,
+   auto-submit saat select berubah / berhenti mengetik ---- */
+
+.reminder-filter-form{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:nowrap;
+}
+
+/* ---- grid kartu kontrak ---- */
+
+.reminder-page-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:14px;
+    padding:14px;
+}
+
+.reminder-page-item{
+    display:flex;
+    flex-direction:column;
+    background:#F8FAFC;
+    border:1px solid #EEF2F7;
+    border-radius:12px;
+    padding:12px 14px;
+    transition:.2s;
+}
+
+.reminder-page-item:hover{
+    background:#FFFFFF;
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(15,23,42,.07);
+    border-color:#E2E8F0;
+}
+
+.reminder-page-item-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+}
+
+.reminder-page-item-text{
+    min-width:0;
+}
+
+.reminder-page-item-top h6{
+    margin:0;
+    font-size:12.5px;
+    font-weight:700;
+    color:#0F172A;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.reminder-page-item-sub{
+    display:block;
+    margin-top:2px;
+    font-size:10.5px;
+    color:#94A3B8;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.reminder-page-item-top i{
+    font-size:12px;
+    color:#2563EB;
+    margin-top:2px;
+    flex-shrink:0;
+}
+
+.reminder-page-item-date{
+    margin-top:8px;
+    font-size:11px;
+    color:#64748B;
+}
+
+.reminder-page-item .status-chip{
+    align-self:flex-start;
+    margin-top:8px;
+}
+
+.reminder-page-item-link{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin-top:12px;
+    padding:7px 0;
+    border:1px solid #E7EAF0;
+    border-radius:8px;
+    background:#FFFFFF;
+    color:#2563EB;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.reminder-page-item-link:hover{
+    background:#2563EB;
+    border-color:#2563EB;
+    color:#fff;
+}
+
+.reminder-page-item-link i{
+    font-size:10px;
+}
+
+/* ---- state kosong ---- */
+
+.reminder-page-empty{
+    grid-column:1 / -1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:48px 0;
+    color:#94A3B8;
+}
+
+.reminder-page-empty i{
+    font-size:32px;
+    color:#CBD5E1;
+    margin-bottom:10px;
+}
+
+.reminder-page-empty p{
+    font-size:12.5px;
+    margin:0;
+}
+
+/* ---- responsive ---- */
+
+@media(max-width:640px){
+
+    .reminder-filter-form{
+        width:100%;
+        flex-wrap:wrap;
+    }
+
+    .reminder-page-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ---- dark mode ---- */
+
+[data-theme="dark"] .reminder-page-header h2{ color:#F1F5F9; }
+
+[data-theme="dark"] .reminder-page-item{
+    background:#1E293B;
+    border-color:#293548;
+}
+
+[data-theme="dark"] .reminder-page-item:hover{
+    background:#243046;
+    border-color:#334155;
+}
+
+[data-theme="dark"] .reminder-page-item-top h6{ color:#F1F5F9; }
+
+[data-theme="dark"] .reminder-page-item-date{ color:#94A3B8; }
+
+[data-theme="dark"] .reminder-page-item-link{
+    background:#111827;
+    border-color:#293548;
+    color:#60A5FA;
+}

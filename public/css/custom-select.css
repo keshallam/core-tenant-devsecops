@@ -1,0 +1,198 @@
+/* ====================================================================
+   CUSTOM SELECT — pengganti native <select> untuk dropdown filter
+   ====================================================================
+   LOKASI FILE INI HARUS PERSIS: public/css/custom-select.css
+   Warna & radius sengaja disamakan dengan .table-filter / .filter-select
+   yang sudah ada, supaya terasa satu keluarga desain.
+==================================================================== */
+
+.custom-select{
+    position: relative;
+    min-width: 150px;
+    flex-shrink: 0;
+}
+
+/* ---- Tombol utama (yang selalu terlihat) ---- */
+
+.custom-select-trigger{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
+
+    border: 1px solid #E7EAF0;
+    border-radius: 12px;
+    background: #F8FAFC;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #334155;
+
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.custom-select-trigger:hover{
+    border-color: #CBD5E1;
+    background: #FFFFFF;
+}
+
+.custom-select-trigger.active{
+    border-color: #4F7DF3;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(79,125,243,.10);
+}
+
+.custom-select-value{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Kalau ada value terpilih (bukan placeholder), teksnya dipertegas */
+.custom-select.has-value .custom-select-value{
+    color: #0F172A;
+    font-weight: 600;
+}
+
+.custom-select-trigger i{
+    font-size: 10px;
+    color: #94A3B8;
+    flex-shrink: 0;
+    transition: transform .2s ease, color .2s ease;
+}
+
+.custom-select-trigger.active i{
+    transform: rotate(180deg);
+    color: #2563EB;
+}
+
+/* ---- Panel daftar opsi (custom, ini yang tadinya "kaku") ---- */
+
+.custom-select-panel{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    min-width: 180px;
+    z-index: 60;
+
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+
+    max-height: 260px;
+    overflow-y: auto;
+
+    padding: 6px;
+
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(15,23,42,.12);
+
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+.custom-select-panel.show{
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.custom-select-panel::-webkit-scrollbar{ width: 4px; }
+.custom-select-panel::-webkit-scrollbar-thumb{ background: #E2E8F0; border-radius: 20px; }
+.custom-select-panel::-webkit-scrollbar-track{ background: transparent; }
+
+.custom-select-option{
+    padding: 9px 12px;
+    border-radius: 9px;
+
+    font-size: 12px;
+    color: #334155;
+
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.custom-select-option:hover{
+    background: #F8FAFC;
+}
+
+.custom-select-option.selected{
+    background: #EEF5FF;
+    color: #2563EB;
+    font-weight: 600;
+}
+
+/* ---- Select asli: sembunyikan tampilannya tapi tetap "ada" di DOM
+   (supaya form submit & JS lama tetap berfungsi) ---- */
+
+.custom-select-native{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---- Responsive: di layar sempit, panel full width & lebih tinggi
+   supaya nyaman disentuh (touchscreen) ---- */
+
+@media (max-width: 640px){
+
+    .custom-select-panel{
+        max-height: 300px;
+    }
+
+    .custom-select-option{
+        padding: 11px 12px;
+        font-size: 12.5px;
+    }
+
+}
+
+/* ---- Dark mode (kalau project kamu pakai [data-theme="dark"]) ---- */
+
+[data-theme="dark"] .custom-select-trigger{
+    background: #1E293B;
+    border-color: #293548;
+    color: #E2E8F0;
+}
+
+[data-theme="dark"] .custom-select-trigger:hover{
+    background: #243046;
+}
+
+[data-theme="dark"] .custom-select.has-value .custom-select-value{
+    color: #F1F5F9;
+}
+
+[data-theme="dark"] .custom-select-panel{
+    background: #111827;
+    border-color: #293548;
+}
+
+[data-theme="dark"] .custom-select-option{
+    color: #CBD5E1;
+}
+
+[data-theme="dark"] .custom-select-option:hover{
+    background: #1E293B;
+}
+
+[data-theme="dark"] .custom-select-option.selected{
+    background: rgba(79,125,243,.15);
+    color: #60A5FA;
+}

@@ -1,0 +1,3869 @@
+/* =====================================================
+   1. LAYOUT — GRID UTAMA
+===================================================== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:1fr 250px;
+    gap:18px;
+    margin-top:16px;
+    margin-bottom:18px;
+    align-items:stretch;
+}
+
+.dashboard-left{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    min-width:0;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+/* =====================================================
+   2. STATS CARD
+===================================================== */
+
+.stats-card{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    padding:9px 12px;
+    border-radius:10px;
+    background:rgba(255,255,255,.7);
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    border:1px solid rgba(255,255,255,.85);
+    transition:.25s cubic-bezier(.16,1,.3,1);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.8),
+        0 1px 2px rgba(15,23,42,.04),
+        0 10px 22px rgba(15,23,42,.05);
+}
+
+.stats-card:hover{
+    transform:translateY(-3px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.8),
+        0 2px 4px rgba(15,23,42,.05),
+        0 14px 28px rgba(15,23,42,.08);
+}
+
+.stat-item{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.stat-divider{
+    width:1px;
+    height:28px;
+    background:#EEF2F7;
+}
+
+.stat-text{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-width:0;
+}
+
+.stats-card span{
+    color:#64748B;
+    font-size:11px;
+    white-space:nowrap;
+    line-height:1;
+}
+
+.stats-card h2{
+    margin:0;
+    font-size:18px;
+    font-weight:700;
+    line-height:1;
+}
+
+.stats-icon{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:14px;
+    flex-shrink:0;
+    background:#F1F5F9;
+    color:#94A3B8;
+    transition:.25s cubic-bezier(.16,1,.3,1);
+}
+
+.stats-card:hover .stats-icon{
+    background:#E9EDF3;
+    color:#475569;
+}
+
+/* =====================================================
+   3. CARD HEADER / TITLE GENERIK
+===================================================== */
+
+.table-title{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+table th{ font-size:12px; }
+table td{ font-size:11px; }
+
+.card-header{
+    padding:12px 16px !important;
+    background:#fff;
+}
+
+.card-title{
+    margin:0 !important;
+    font-size:16px !important;
+    font-weight:600 !important;
+    color:#1E293B;
+    line-height:1.3;
+}
+
+/* =====================================================
+   4. DASHBOARD CARD (wadah generik + tema reminder gelap)
+===================================================== */
+
+.dashboard-card{
+    background:rgba(255,255,255,.62);
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:10px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.7),
+        0 1px 2px rgba(15,23,42,.04),
+        0 10px 22px rgba(15,23,42,.05);
+    transition:.25s cubic-bezier(.16,1,.3,1);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.7),
+        0 2px 4px rgba(15,23,42,.05),
+        0 16px 32px rgba(15,23,42,.08);
+}
+
+.dashboard-card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 14px;
+    min-height:38px;
+    border-bottom:1px solid #EEF2F7;
+    flex-shrink:0;
+}
+
+.dashboard-card-title{
+    font-size:13px;
+    font-weight:600;
+    color:#0F172A;
+    margin:0;
+    line-height:1.2;
+    letter-spacing:.2px;
+}
+
+.dashboard-card-body{
+    padding:10px 14px;
+    flex:1;
+    min-height:0;
+}
+
+/* ---- Reminder Kontrak: tema gelap ---- */
+
+.reminder-card{
+    background:
+        radial-gradient(120% 55% at 15% -10%, rgba(59,130,246,.42) 0%, rgba(59,130,246,0) 60%),
+        linear-gradient(160deg, #0B1220 0%, #0A0F1C 100%);
+    border:none;
+    border-radius:14px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06),
+        0 16px 36px rgba(11,18,32,.32);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+}
+
+.reminder-card .dashboard-card-header{
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.reminder-card .dashboard-card-title{
+    color:#FFFFFF;
+}
+
+.reminder-card .reminder-item{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.reminder-card .reminder-item:hover{
+    background:rgba(255,255,255,.09);
+    box-shadow:none;
+}
+
+.reminder-card .reminder-header h6{ color:#FFFFFF; }
+.reminder-card .reminder-header p{ color:#9CA3AF; }
+.reminder-card .reminder-header i{ color:#60A5FA; }
+
+.reminder-item{
+    background:#F8FAFC;
+    border:1px solid #EEF2F7;
+    border-radius:9px;
+    padding:8px 9px;
+    margin-bottom:7px;
+    transition:.2s;
+}
+
+.reminder-item:hover{
+    background:#FFFFFF;
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(15,23,42,.06);
+}
+
+.reminder-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:7px;
+}
+
+.reminder-text{
+    flex:1;
+    min-width:0;
+}
+
+.reminder-header h6{
+    margin:0;
+    font-size:11px;
+    margin-bottom:1px;
+    font-weight:700;
+    color:#0F172A;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.reminder-header p{
+    margin-top:0;
+    margin-bottom:0;
+    font-size:10px;
+    color:#64748B;
+}
+
+.reminder-header i{
+    font-size:11px;
+    color:#2563EB;
+    margin-top:1px;
+    flex-shrink:0;
+}
+
+.status-chip{
+    display:inline-block;
+    margin-top:8px;
+    padding:3px 9px;
+    border-radius:999px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.status-chip.success{ background:#34b9a7; color:#ffffff; }
+.status-chip.warning{ background:#d4771dbd; color:#ffffff; }
+.status-chip.danger{ background:#710707; color:#ffffff; }
+
+/* =====================================================
+   5. LOCATION ANALYTICS (Presentase Location)
+===================================================== */
+
+.analytics-card{
+    background:
+        radial-gradient(120% 60% at 15% -10%, rgba(99,102,241,.32) 0%, rgba(99,102,241,0) 60%),
+        linear-gradient(160deg, #0B1220 0%, #0A0F1C 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    box-shadow:0 16px 36px rgba(11,18,32,.32);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    padding:14px 16px;
+    height:340px;
+    overflow:hidden;
+}
+
+.analytics-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:6px;
+}
+
+.analytics-header h3{
+    font-size:14px;
+    font-weight:700;
+    margin:0;
+    color:#FFFFFF;
+}
+
+.analytics-header p{
+    margin-top:2px;
+    color:rgba(255,255,255,.55);
+    font-size:9.5px;
+}
+
+.analytics-date{
+    color:rgba(255,255,255,.55);
+    font-size:10px;
+}
+
+.analytics-body{
+    display:flex;
+    gap:12px;
+    height:258px;
+}
+
+.analytics-left{
+    width:70%;
+    display:flex;
+    flex-direction:column;
+    margin-top:-4px;
+}
+
+.analytics-summary{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:2px;
+}
+
+.analytics-number{
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:-1px;
+    line-height:1;
+    color:#818CF8;
+}
+
+.analytics-info{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    margin-top:0;
+}
+
+.analytics-info strong{
+    font-size:12px;
+    color:#FFFFFF;
+}
+
+.analytics-info span{
+    font-size:9.5px;
+    color:rgba(255,255,255,.5);
+    margin-top:1px;
+}
+
+.location-chart{
+    position:relative;
+    width:100%;
+    flex:1;
+    min-height:0;
+    margin-top:8px;
+}
+
+.location-chart canvas{
+    cursor:pointer;
+}
+
+/* ---- Top 10 Tenant (panel kanan, putih solid, kontras dgn card navy) ---- */
+
+.analytics-right{
+    width:30%;
+    height:100%;
+    background:#FFFFFF;
+    border:1px solid #EEF2F7;
+    border-radius:9px;
+    padding:10px;
+    box-shadow:0 6px 16px rgba(15,23,42,.06);
+    display:flex;
+    flex-direction:column;
+}
+
+.top-title{ margin-bottom:9px; }
+
+.top-title h5{
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:1px;
+    color:#0F172A;
+}
+
+.top-title small{
+    font-size:9.5px;
+    color:#94A3B8;
+}
+
+.top-tenant-list{
+    flex:1;
+    overflow-y:auto;
+    padding-right:4px;
+    max-height:200px;
+}
+
+.top-tenant-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 0;
+    border-bottom:1px solid #EEF2F7;
+}
+
+.tenant-rank{
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:#F8FAFC;
+    border:1px solid #E2E8F0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:10px;
+    font-weight:700;
+    color:#64748B;
+    flex-shrink:0;
+}
+
+.top-tenant-item:nth-child(1) .tenant-rank{
+    background:linear-gradient(135deg,#FFCF6B 0%,#F2A25F 100%);
+    border:none;
+    color:#fff;
+}
+
+.top-tenant-item:nth-child(2) .tenant-rank{
+    background:linear-gradient(135deg,#D7D7DE 0%,#A3A3B0 100%);
+    border:none;
+    color:#fff;
+}
+
+.top-tenant-item:nth-child(3) .tenant-rank{
+    background:linear-gradient(135deg,#E3A97E 0%,#A9718B 100%);
+    border:none;
+    color:#fff;
+}
+
+.tenant-detail{ flex:1; min-width:0; }
+
+.tenant-detail strong{
+    display:block;
+    font-size:10.5px;
+    font-weight:600;
+    color:#0F172A;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.tenant-detail span{
+    display:block;
+    margin-top:1px;
+    font-size:9.5px;
+    color:#94A3B8;
+}
+
+.top-tenant-list::-webkit-scrollbar{ width:4px; }
+.top-tenant-list::-webkit-scrollbar-thumb{ background:#CBD5E1; border-radius:20px; }
+.top-tenant-list::-webkit-scrollbar-track{ background:transparent; }
+
+/* =====================================================
+   6. TENANT TABLE CARD (Data Tenant Terbaru)
+   ====================================================================
+   UPDATED (revisi TERBARU) — tabel dibuat lebih ringkas & modern:
+   - Lebar tabel dibatasi per kolom (bukan lagi auto/lega), sehingga
+     total lebar tabel jauh lebih pendek — mengurangi kebutuhan scroll
+     horizontal di layar sedang.
+   - Semua font & padding sel dikecilkan supaya kepadatan informasi
+     terasa lebih "produk jadi" (proporsional), bukan terlihat kosong/
+     asal-asalan seperti tampilan default yang baru dibuat.
+   - Komponen dalam sel (logo tenant, badge status, tombol aksi) ikut
+     mengecil secara proporsional.
+===================================================== */
+
+.tenant-card{
+    background:rgba(255,255,255,.62);
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:12px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.7),
+        0 1px 2px rgba(15,23,42,.04),
+        0 12px 26px rgba(15,23,42,.06);
+    overflow:hidden;
+}
+
+.tenant-card .table-wrapper{
+    background:rgba(255,255,255,.4);
+    border-radius:0 0 12px 12px;
+}
+
+.tenant-card .tenant-card-header,
+.tenant-card .table-footer{
+    background:transparent;
+}
+
+.tenant-card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:nowrap;
+    gap:8px;
+    padding:11px 13px;
+}
+
+.tenant-title{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    height:26px;
+}
+
+.tenant-title h3{
+    margin:0;
+    font-size:13px;
+    font-weight:700;
+    color:#0F172A;
+    line-height:1;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.tenant-tools{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:6px;
+    flex-wrap:nowrap;
+}
+
+/* ---- search "Cari tenant, PIC, instansi..." (Dashboard) ---- */
+
+.dash-search{
+    position:relative;
+    width:30px;
+    height:30px;
+    display:flex;
+    align-items:center;
+    flex-shrink:0;
+    min-width:0;
+    border-radius:999px;
+    overflow:hidden;
+    transition:width .28s cubic-bezier(.4,0,.2,1);
+}
+
+.dash-search-input{
+    width:100%;
+    height:30px;
+    padding:0 12px 0 28px;
+    border:1px solid transparent;
+    border-radius:999px;
+    background:transparent;
+    outline:none;
+    font-size:10.5px;
+    color:#334155;
+    opacity:0;
+    transition:.2s ease, opacity .18s ease;
+}
+
+.dash-search-input:focus{ background:#FFFFFF; }
+
+.dash-search-input::placeholder{ color:#94A3B8; font-size:10.5px; }
+
+.dash-search-icon{
+    position:absolute;
+    left:9px;
+    font-size:11.5px;
+    color:#94A3B8;
+    pointer-events:none;
+    transition:.2s;
+}
+
+.dash-search:hover,
+.dash-search:focus-within{
+    width:190px;
+}
+
+.dash-search:hover .dash-search-input,
+.dash-search:focus-within .dash-search-input{
+    opacity:1;
+    background:#F8FAFC;
+    border-color:#E7EAF0;
+}
+
+.dash-search:hover .dash-search-icon,
+.dash-search:focus-within .dash-search-icon{
+    color:#4F7DF3;
+    left:11px;
+}
+
+.dash-search:focus-within .dash-search-icon{ color:#4F7DF3; }
+
+.dash-search:focus-within .dash-search-input{
+    border-color:#4F7DF3;
+    background:#FFFFFF;
+    box-shadow:0 0 0 3px rgba(79,125,243,.10);
+}
+
+.dash-search-input:hover{ border-color:#CBD5E1; }
+
+/* ---- filter ---- */
+
+.table-filter{
+    width:auto;
+    min-width:76px;
+    height:30px;
+    border:1px solid #E7EAF0;
+    border-radius:999px;
+    background:#F8FAFC;
+    padding:0 22px 0 11px;
+    font-size:10.5px;
+    font-weight:500;
+    color:#334155;
+    cursor:pointer;
+    transition:.2s;
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394A3B8' stroke-width='1.5' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 9px center;
+    flex-shrink:0;
+    outline:none;
+}
+
+.table-filter:hover{ border-color:#CBD5E1; background-color:#FFFFFF; }
+
+.table-filter:focus{
+    border-color:#4F7DF3;
+    box-shadow:0 0 0 3px rgba(79,125,243,.10);
+}
+
+/* ---- export (ICON-ONLY, minimalis) ---- */
+
+.tenant-tools .btn-export{
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    width:26px !important;
+    height:26px !important;
+    padding:0 !important;
+    border:1px solid #E7EAF0;
+    border-radius:50% !important;
+    background:#F8FAFC;
+    color:#475569;
+    font-size:10.5px;
+    gap:0 !important;
+    cursor:pointer;
+    transition:.2s;
+    flex-shrink:0;
+}
+
+.tenant-tools .btn-export i{
+    font-size:10.5px;
+    line-height:1;
+}
+
+.tenant-tools .btn-export:hover{
+    background:#2563EB;
+    border-color:#2563EB;
+    color:#fff;
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(37,99,235,.22);
+}
+
+.tenant-tools .btn-export:active{
+    transform:translateY(0) scale(.95);
+}
+
+.btn-all{
+    height:30px;
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+    color:#2563EB;
+    font-size:10.5px;
+    font-weight:600;
+    white-space:nowrap;
+    padding:0 2px;
+    flex-shrink:0;
+}
+
+.btn-all:hover{ color:#1D4ED8; }
+
+.table-wrapper{ overflow-x:auto; }
+
+/* ---- table body: lebar per kolom dibatasi supaya tabel ringkas
+   dan tidak molor ke samping ---- */
+
+.modern-table{
+    width:100%;
+    min-width:720px;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.modern-table thead{
+    background:rgba(248,250,252,.9);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+
+.modern-table thead th{
+    padding:7px 7px;
+    font-size:9px;
+    font-weight:600;
+    color:#64748B;
+    letter-spacing:.25px;
+    text-transform:uppercase;
+    text-align:center;
+    vertical-align:middle;
+    white-space:nowrap;
+}
+
+.modern-table tbody tr{
+    transition:.2s;
+    border-top:none;
+    border-bottom:1px solid #F1F5F9;
+}
+
+.modern-table tbody tr:hover{
+    background:rgba(79,125,243,.04);
+}
+
+.modern-table tbody td{
+    padding:7px 7px;
+    font-size:10px;
+    text-align:center;
+    vertical-align:middle;
+}
+
+/* ---- lebar kolom tetap, supaya proporsi tabel padat & rapi ---- */
+
+.modern-table th:nth-child(1),
+.modern-table td:nth-child(1){ width:32px; }
+
+.modern-table th:nth-child(2),
+.modern-table td:nth-child(2){ width:auto; }
+
+.modern-table th:nth-child(3),
+.modern-table td:nth-child(3){ width:90px; }
+
+.modern-table th:nth-child(4),
+.modern-table td:nth-child(4){ width:100px; }
+
+.modern-table th:nth-child(5),
+.modern-table td:nth-child(5){ width:80px; }
+
+.modern-table th:nth-child(6),
+.modern-table td:nth-child(6){ width:88px; }
+
+.modern-table th:nth-child(7),
+.modern-table td:nth-child(7){ width:82px; }
+
+.modern-table th:nth-child(8),
+.modern-table td:nth-child(8){ width:44px; }
+
+.modern-table td:first-child{
+    text-align:center;
+    font-size:10px;
+    color:#64748B;
+}
+
+.modern-table tbody td:nth-child(2){ text-align:left; }
+.modern-table tbody td:last-child{ text-align:center; }
+
+.modern-table tbody td:nth-child(3),
+.modern-table tbody td:nth-child(4){
+    font-size:10px;
+    color:#475569;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.modern-table tbody td:nth-child(5){
+    font-size:9.5px;
+    color:#475569;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.modern-table tbody td:nth-child(7){
+    font-size:9.5px;
+    color:#475569;
+    white-space:nowrap;
+}
+
+.tenant-info{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-width:0;
+}
+
+.tenant-logo{
+    width:26px;
+    height:26px;
+    border-radius:7px;
+    background:#F8FAFC;
+    border:1px solid #E7EAF0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    flex-shrink:0;
+    box-shadow:0 2px 6px rgba(15,23,42,.06);
+}
+
+.tenant-logo img{ width:100%; height:100%; object-fit:cover; }
+
+.tenant-logo span{
+    font-size:9px;
+    font-weight:600;
+    color:#2563EB;
+}
+
+.tenant-info > div{
+    min-width:0;
+}
+
+.tenant-name{
+    font-size:10.5px;
+    font-weight:600;
+    color:#0F172A;
+    line-height:1.3;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:180px;
+}
+
+.tenant-location{
+    font-size:9px;
+    color:#94A3B8;
+    display:flex;
+    align-items:center;
+    gap:3px;
+    margin-top:1px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.tenant-rack{
+    font-size:8.5px;
+    color:#94A3B8;
+    margin-top:1px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.service-mini{ color:#4F7DF3; font-weight:600; }
+
+.status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:3px 8px;
+    border-radius:999px;
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.1px;
+    white-space:nowrap;
+}
+
+.status-badge.success{ background:#DCFCE7; color:#15803D; }
+.status-badge.warning{ background:#FEF3C7; color:#B45309; }
+.status-badge.danger{ background:#FEE2E2; color:#DC2626; }
+
+.status-badge .dot{
+    width:4px;
+    height:4px;
+    border-radius:60%;
+    background:currentColor;
+}
+
+.action-btn{
+    width:24px;
+    height:24px;
+    border-radius:6px;
+    border:1px solid #E7EAF0;
+    background:#F8FAFC;
+    font-size:9.5px;
+    transition:.2s;
+}
+
+.action-btn:hover{
+    background:#2563EB;
+    border-color:#2563EB;
+    color:#fff;
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(37,99,235,.22);
+}
+
+.table-info{ font-size:10.5px; color:#64748B; }
+
+.table-info strong{ color:#0F172A; font-weight:600; }
+
+.table-pagination{ display:flex; align-items:center; }
+
+.dashboard-pagination{ display:flex; align-items:center; gap:6px; }
+
+.dashboard-pagination a{ text-decoration:none; }
+
+.page-btn{
+    width:28px;
+    height:28px;
+    border:1px solid #E7EAF0;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    color:#334155;
+    font-size:11px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.page-btn:hover{
+    background:#2563EB;
+    border-color:#2563EB;
+    color:#fff;
+}
+
+.page-btn.active{
+    background:#2563EB;
+    border-color:#2563EB;
+    color:#fff;
+    box-shadow:0 3px 10px rgba(37,99,235,.18);
+}
+
+.page-btn.disabled{
+    color:#CBD5E1;
+    cursor:not-allowed;
+    background:#F8FAFC;
+}
+
+.page-dot{ color:#94A3B8; font-size:13px; padding:0 3px; }
+
+/* =====================================================
+   6B. EMPTY STATE — "Data Tenant Terbaru"
+   ====================================================================
+   Dipakai di dua situasi:
+   1. Akun/database baru, belum ada data tenant sama sekali
+      ($latestTenant kosong dari server, di-render lewat @forelse/@empty
+      di Blade) -> pesan "Belum Ada Data Tenant" + tombol Tambah Tenant.
+   2. Hasil pencarian/filter client-side tidak menemukan apa pun
+      (dibuat lewat JS, #dash-search-empty) -> pesan "Tenant Tidak
+      Ditemukan" tanpa tombol tambah (karena datanya sebenarnya ada,
+      cuma tersaring habis oleh filter).
+===================================================== */
+
+.table-empty-row:hover{
+    background:transparent !important;
+}
+
+.table-empty-cell{
+    padding:0 !important;
+}
+
+.empty-state{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:46px 20px 42px;
+}
+
+.empty-state-icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:#F1F5F9;
+    color:#94A3B8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+    margin-bottom:12px;
+}
+
+.empty-state h4{
+    margin:0 0 4px;
+    font-size:12.5px;
+    font-weight:700;
+    color:#334155;
+}
+
+.empty-state p{
+    margin:0;
+    max-width:280px;
+    font-size:10.5px;
+    line-height:1.5;
+    color:#94A3B8;
+}
+
+.empty-state-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:14px;
+    height:30px;
+    padding:0 14px;
+    border-radius:999px;
+    background:#2563EB;
+    color:#fff;
+    font-size:10.5px;
+    font-weight:600;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.empty-state-btn i{ font-size:10px; }
+
+.empty-state-btn:hover{
+    background:#1D4ED8;
+    color:#fff;
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(37,99,235,.25);
+}
+
+.empty-state-search .empty-state-icon{
+    background:#EEF4FF;
+    color:#2563EB;
+}
+
+/* =====================================================
+   7. RESPONSIVE
+===================================================== */
+
+@media(max-width:1200px){
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .reminder-card{
+        height:auto;
+    }
+
+    .reminder-section-map{
+        flex:none;
+    }
+
+    .tenant-location-map{
+        height:220px;
+    }
+
+    .tenant-card-header,
+    .table-header{
+        flex-direction:column;
+        gap:12px;
+        align-items:flex-start;
+    }
+
+    .tenant-tools,
+    .table-toolbar{
+        width:100%;
+        flex-wrap:wrap;
+    }
+
+    .dash-search{
+        width:100%;
+        min-width:220px;
+    }
+
+    .dash-search-input{
+        opacity:1;
+        background:#F8FAFC;
+        border-color:#E7EAF0;
+    }
+
+    .dash-search-icon{
+        left:11px;
+    }
+
+}
+
+/* =====================================================
+   8. DETAIL MODAL (Data Tenant)
+===================================================== */
+
+.tenant-modal-dialog{
+    max-width:920px;
+    width:92vw;
+}
+
+.detail-modal{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 18px 50px rgba(15,23,42,.12);
+    height:86vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.detail-modal .modal-body{
+    overflow-y:auto;
+    padding:10px 18px;
+}
+
+.detail-footer{
+    padding:.85rem 1rem;
+    border-top:1px solid #EEF2F7;
+    background:#fff;
+}
+
+.detail-header{
+    background:#fff;
+    border-bottom:1px solid #EEF2F7;
+    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-shrink:0;
+}
+
+.detail-header-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.header-icon{
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    background:#EEF4FF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.header-icon i{ color:#2563EB; font-size:16px; }
+
+.detail-header h3{ margin:0; font-size:15px; font-weight:700; color:#0F172A; }
+
+.detail-header p{ margin-top:3px; margin-bottom:0; font-size:10px; color:#64748B; }
+
+.detail-grid{
+    display:grid;
+    grid-template-columns:190px 310px 300px;
+    gap:14px;
+    padding:6px 8px;
+}
+
+.tenant-photo-card{
+    background:#FFFFFF;
+    border:1px solid #EEF2F7;
+    border-radius:16px;
+    padding:10px;
+    text-align:center;
+    min-height:400px;
+}
+
+.tenant-photo-card img{
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    border-radius:12px;
+    background:#F8FAFC;
+}
+
+.tenant-photo-card h4{
+    margin-top:14px;
+    margin-bottom:10px;
+    font-size:11px;
+    font-weight:700;
+    color:#0F172A;
+}
+
+.tenant-active{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:#DCFCE7;
+    color:#15803D;
+    font-size:10px;
+    font-weight:600;
+}
+
+.tenant-info-card{
+    background:#FFFFFF;
+    border:1px solid #EEF2F7;
+    border-radius:16px;
+    padding:14px;
+}
+
+.tenant-info-card h4{ margin-bottom:16px; font-size:14px; font-weight:700; color:#0F172A; }
+
+.info-list{ display:flex; flex-direction:column; }
+
+.info-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 0;
+    border-bottom:1px solid #EEF2F7;
+}
+
+.info-item:last-child{ border-bottom:none; }
+
+.info-item span{ font-size:11px; color:#64748B; }
+.info-item strong{ font-size:11px; font-weight:600; color:#0F172A; }
+
+.tenant-document-card{
+    background:#FFFFFF;
+    border:1px solid #EEF2F7;
+    border-radius:16px;
+    padding:22px;
+}
+
+.document-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.document-header h4{ margin:0; font-size:14px; font-weight:700; }
+
+.document-count{
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:#2563EB;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:11px;
+    font-weight:700;
+}
+
+.document-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 0;
+    border-bottom:1px solid #EEF2F7;
+}
+
+.document-item:last-child{ border-bottom:none; }
+
+.document-item strong{ display:block; font-size:11px; color:#0F172A; }
+.document-item small{ color:#94A3B8; font-size:10px; }
+
+.info-label{ display:flex; align-items:center; gap:10px; }
+
+.info-icon{
+    width:30px;
+    height:30px;
+    border-radius:9px;
+    background:#EEF4FF;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.info-icon i{ color:#3563FF; font-size:13px; }
+
+.info-icon.danger{ background:#FEF2F2; }
+.info-icon.danger i{ color:#EF4444; }
+
+.document-action{ display:flex; align-items:center; gap:6px; }
+
+.document-btn{
+    width:26px;
+    height:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:6px;
+    color:#fff;
+    text-decoration:none;
+}
+
+.document-btn.preview{ background:#2563EB; }
+.document-btn.download{ background:#16A34A; }
+.document-btn:hover{ color:#fff; opacity:.9; }
+
+.detail-icon{
+    width:36px;
+    height:36px;
+    border-radius:11px;
+    background:#EEF4FF;
+    color:#2563EB;
+}
+
+/* =====================================================
+   9. POPUP LOKASI (klik bar chart "Presentase Location")
+===================================================== */
+
+.location-overlay{
+    position:fixed;
+    inset:0;
+    z-index:1055;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-y:auto;
+}
+
+.location-overlay.show{ display:flex; }
+
+.location-overlay-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:rgba(13,15,20,.55);
+}
+
+.location-overlay-inner{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:360px;
+    max-height:calc(100vh - 48px);
+    display:flex;
+    flex-direction:column;
+    background:#FFFFFF;
+    border-radius:12px;
+    box-shadow:0 20px 50px rgba(0,0,0,.32);
+    padding:16px 18px 16px;
+    animation:locationOverlaySlideIn .28s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes locationOverlaySlideIn{
+    from{ opacity:0; transform:translateX(24px); }
+    to{ opacity:1; transform:translateX(0); }
+}
+
+.location-overlay-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+    padding-bottom:12px;
+    margin-bottom:10px;
+    border-bottom:1px solid #EEF2F7;
+    flex-shrink:0;
+}
+
+.location-overlay-header-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+}
+
+.location-overlay-icon{
+    width:34px;
+    height:34px;
+    border-radius:9px;
+    background:#EEF4FF;
+    color:#2563EB;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    flex-shrink:0;
+}
+
+.location-overlay-title{
+    margin:0;
+    font-size:13.5px;
+    font-weight:700;
+    color:#0F172A;
+}
+
+.location-overlay-subtitle{
+    margin:2px 0 0;
+    font-size:10px;
+    color:#64748B;
+}
+
+.location-overlay-close{
+    width:25px;
+    height:25px;
+    border-radius:7px;
+    border:1px solid #E5E7EB;
+    background:#F8FAFC;
+    color:#64748B;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    cursor:pointer;
+    transition:.2s;
+    flex-shrink:0;
+}
+
+.location-overlay-close:hover{
+    background:#F1F5F9;
+    color:#0F172A;
+}
+
+.location-tenant-list{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    overflow-y:auto;
+    padding-right:2px;
+}
+
+.location-tenant-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 10px;
+    border:1px solid #EEF2F7;
+    border-radius:9px;
+    transition:.2s;
+    opacity:0;
+    animation:locationRowIn .3s ease forwards;
+}
+
+@keyframes locationRowIn{
+    from{ opacity:0; transform:translateY(5px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.location-tenant-row:hover{
+    background:#F8FAFC;
+    border-color:#E2E8F0;
+}
+
+.location-tenant-icon{
+    width:28px;
+    height:28px;
+    border-radius:7px;
+    background:#EEF4FF;
+    color:#2563EB;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    flex-shrink:0;
+}
+
+.location-tenant-info{ flex:1; min-width:0; }
+
+.location-tenant-name{
+    font-size:11px;
+    font-weight:600;
+    color:#0F172A;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.location-tenant-rack{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    font-size:9.5px;
+    font-weight:600;
+    color:#2563EB;
+    margin-top:2px;
+}
+
+.location-empty{
+    text-align:center;
+    color:#94A3B8;
+    font-size:11px;
+    padding:24px 0;
+}
+
+@media(max-width:640px){
+    .location-overlay{ justify-content:center; padding:18px; }
+}
+
+/* =====================================================
+   10. EXPORT DATA TENANT — MODAL
+===================================================== */
+
+.export-overlay{
+
+    position:fixed;
+    inset:0;
+    z-index:1060;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    padding:24px;
+    overflow-y:auto;
+
+}
+
+.export-overlay.show{ display:flex; }
+
+.export-backdrop{
+
+    position:fixed;
+    inset:0;
+    z-index:0;
+
+    background:rgba(15,23,42,.5);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+
+}
+
+.export-modal{
+
+    position:relative;
+    z-index:1;
+
+    width:100%;
+    max-width:460px;
+    max-height:calc(100vh - 48px);
+
+    display:flex;
+    flex-direction:column;
+
+    background:#FFFFFF;
+    border-radius:16px;
+
+    box-shadow:0 24px 60px rgba(15,23,42,.22);
+
+    animation:exportModalIn .22s cubic-bezier(.22,1,.36,1);
+
+}
+
+@keyframes exportModalIn{
+    from{ opacity:0; transform:translateY(10px) scale(.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ---- header ---- */
+
+.export-header{
+
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+
+    padding:20px 22px 16px;
+    border-bottom:1px solid #EEF2F7;
+    flex-shrink:0;
+
+}
+
+.export-header h3{
+
+    margin:0;
+    font-size:15.5px;
+    font-weight:700;
+    color:#0F172A;
+
+}
+
+.export-header p{
+
+    margin:4px 0 0;
+    font-size:11px;
+    color:#94A3B8;
+
+}
+
+.export-close{
+
+    width:26px;
+    height:26px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    border-radius:7px;
+    background:#F8FAFC;
+    color:#64748B;
+
+    font-size:11px;
+    cursor:pointer;
+    transition:.15s ease;
+
+}
+
+.export-close:hover{
+
+    background:#F1F5F9;
+    color:#0F172A;
+
+}
+
+/* ---- body ---- */
+
+.export-body{
+
+    padding:16px 22px;
+    overflow-y:auto;
+
+}
+
+.export-section{
+
+    margin-bottom:18px;
+
+}
+
+.export-section-tight{
+
+    margin-bottom:4px;
+
+}
+
+.export-section-title{
+
+    display:block;
+    font-size:11.5px;
+    font-weight:600;
+    color:#475569;
+    margin-bottom:8px;
+
+}
+
+/* ---- radio list ---- */
+
+.export-radio-list{
+
+    display:flex;
+    flex-direction:column;
+    border:1px solid #EEF2F7;
+    border-radius:10px;
+    overflow:hidden;
+
+}
+
+.export-radio-item{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:9px 12px;
+
+    cursor:pointer;
+    transition:background .15s ease;
+
+}
+
+.export-radio-item:not(:last-child){
+
+    border-bottom:1px solid #F1F5F9;
+
+}
+
+.export-radio-item:hover{
+
+    background:#F8FAFC;
+
+}
+
+.export-radio-item input{
+
+    display:none;
+
+}
+
+.export-radio-dot{
+
+    width:16px;
+    height:16px;
+    flex-shrink:0;
+
+    border:1.5px solid #CBD5E1;
+    border-radius:50%;
+
+    position:relative;
+
+    transition:.15s ease;
+
+}
+
+.export-radio-dot::after{
+
+    content:"";
+
+    width:7px;
+    height:7px;
+    border-radius:50%;
+
+    background:#3B6FE0;
+
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) scale(0);
+
+    transition:.15s ease;
+
+}
+
+.export-radio-item input:checked ~ .export-radio-dot{
+
+    border-color:#3B6FE0;
+
+}
+
+.export-radio-item input:checked ~ .export-radio-dot::after{
+
+    transform:translate(-50%,-50%) scale(1);
+
+}
+
+.export-radio-text{
+
+    font-size:12px;
+    color:#1E293B;
+    font-weight:500;
+
+}
+
+/* ---- custom date range ---- */
+
+.export-daterange{
+
+    margin-top:10px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+
+}
+
+.export-field{
+
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+
+}
+
+.export-field label{
+
+    font-size:10.5px;
+    font-weight:600;
+    color:#64748B;
+
+}
+
+.export-input{
+
+    height:34px;
+
+    border:1px solid #E2E8F0;
+    border-radius:8px;
+
+    padding:0 10px;
+
+    font-size:11.5px;
+    color:#1E293B;
+    background:#fff;
+
+    outline:none;
+    transition:.15s ease;
+
+}
+
+.export-input:hover{
+
+    border-color:#CBD5E1;
+
+}
+
+.export-input:focus{
+
+    border-color:#3B6FE0;
+    box-shadow:0 0 0 3px rgba(59,111,224,.12);
+
+}
+
+/* ---- grid filter ---- */
+
+.export-grid-2{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+
+}
+
+/* ---- pilih kolom ---- */
+
+.export-columns-toggle{
+
+    width:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:10px 12px;
+
+    border:1px solid #EEF2F7;
+    border-radius:10px;
+    background:#fff;
+
+    cursor:pointer;
+    transition:.15s ease;
+
+}
+
+.export-columns-toggle:hover{
+
+    border-color:#E2E8F0;
+    background:#F8FAFC;
+
+}
+
+.export-columns-right{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+}
+
+.export-columns-chip{
+
+    font-size:10.5px;
+    font-weight:600;
+    color:#3B6FE0;
+
+    background:#EEF3FF;
+
+    padding:3px 9px;
+    border-radius:999px;
+
+}
+
+.export-columns-toggle i{
+
+    font-size:10px;
+    color:#94A3B8;
+    transition:transform .15s ease;
+
+}
+
+.export-columns-panel{
+
+    display:none;
+
+    grid-template-columns:1fr 1fr;
+    gap:4px 12px;
+
+    margin-top:8px;
+    padding:10px 12px;
+
+    border:1px solid #EEF2F7;
+    border-radius:10px;
+    background:#F8FAFC;
+
+}
+
+.export-columns-panel.open{
+
+    display:grid;
+
+}
+
+.export-check-item{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:6px 4px;
+
+    font-size:11.5px;
+    color:#334155;
+
+    cursor:pointer;
+
+}
+
+.export-check-item input{
+
+    width:14px;
+    height:14px;
+    accent-color:#3B6FE0;
+    cursor:pointer;
+
+}
+
+/* ---- footer ---- */
+
+.export-footer{
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:10px;
+
+    padding:14px 22px 18px;
+    border-top:1px solid #EEF2F7;
+    flex-shrink:0;
+
+}
+
+.export-btn-group{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+}
+
+.export-btn-outline{
+
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+
+    height:34px;
+    padding:0 14px;
+
+    font-size:11.5px;
+    font-weight:600;
+
+    border:1px solid #E2E4E9;
+    border-radius:8px;
+    background:#fff;
+    color:#475569;
+
+    cursor:pointer;
+    transition:.15s ease;
+
+}
+
+.export-btn-outline:hover{
+
+    background:#F9FAFB;
+    border-color:#D1D5DB;
+    color:#1F2937;
+
+}
+
+.export-btn-outline i{
+
+    font-size:11px;
+    color:#DC2626;
+
+}
+
+.export-btn-primary{
+
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+
+    height:34px;
+    padding:0 16px;
+
+    font-size:11.5px;
+    font-weight:600;
+
+    border:none;
+    border-radius:8px;
+    background:#3B6FE0;
+    color:#fff;
+
+    cursor:pointer;
+    transition:.15s ease;
+
+}
+
+.export-btn-primary:hover{
+
+    background:#2F5FCB;
+
+}
+
+.export-btn-primary i{
+
+    font-size:11px;
+
+}
+
+@media(max-width:520px){
+
+    .export-grid-2,
+    .export-daterange,
+    .export-columns-panel{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ====================================================================
+   PAGINATION PILL
+==================================================================== */
+
+.pill-pagination-track{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+
+}
+
+/* ================= PREVIOUS / NEXT ================= */
+
+.pill-nav-btn{
+
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+
+    height:34px;
+    padding:0 16px;
+
+    border-radius:999px;
+    border:1px solid #E5E7EB;
+    background:#FFFFFF;
+    color:#334155;
+
+    font-size:12px;
+    font-weight:600;
+    text-decoration:none;
+    white-space:nowrap;
+
+    cursor:pointer;
+    transition:.2s ease;
+
+}
+
+.pill-nav-btn i{
+    font-size:11px;
+}
+
+.pill-nav-btn:hover{
+
+    background:#F8FAFC;
+    border-color:#CBD5E1;
+    color:#0F172A;
+
+}
+
+.pill-nav-btn.next{
+
+    background:#0F172A;
+    border-color:#0F172A;
+    color:#FFFFFF;
+
+}
+
+.pill-nav-btn.next:hover{
+
+    background:#1E293B;
+    border-color:#1E293B;
+
+}
+
+.pill-nav-btn.disabled{
+
+    background:#F8FAFC;
+    border-color:#EEF2F7;
+    color:#CBD5E1;
+    cursor:not-allowed;
+    pointer-events:none;
+
+}
+
+.pill-nav-btn.next.disabled{
+
+    background:#F8FAFC;
+    border-color:#EEF2F7;
+    color:#CBD5E1;
+
+}
+
+/* ================= NOMOR HALAMAN ================= */
+
+.pill-page-numbers{
+
+    display:flex;
+    align-items:center;
+    gap:4px;
+
+}
+
+.pill-page-num{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:32px;
+    height:32px;
+    padding:0 4px;
+
+    border-radius:50%;
+    border:1.5px solid transparent;
+
+    font-size:12px;
+    font-weight:600;
+    color:#64748B;
+    text-decoration:none;
+
+    transition:.2s ease;
+
+}
+
+.pill-page-num:hover{
+
+    background:#F1F5F9;
+    color:#0F172A;
+
+}
+
+.pill-page-num.active{
+
+    border-color:#0F172A;
+    color:#0F172A;
+    background:#F8FAFC;
+
+}
+
+.pill-page-dots{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:24px;
+    height:32px;
+
+    color:#94A3B8;
+    font-size:12px;
+    font-weight:600;
+
+}
+
+@media(max-width:480px){
+
+    .pill-nav-btn span{
+        display:none;
+    }
+
+    .pill-nav-btn{
+        width:34px;
+        padding:0;
+        justify-content:center;
+    }
+
+}
+
+/* =====================================================
+   11. REMINDER CARD — 3 SECTION (Contract Reminder,
+   Activity Log, Tenant Location)
+===================================================== */
+
+.reminder-card{
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+
+.reminder-sections{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    min-height:0;
+}
+
+.reminder-section{
+    display:flex;
+    flex-direction:column;
+    padding:12px 14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.reminder-section:last-child{
+    border-bottom:none;
+}
+
+.reminder-section-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+    flex-shrink:0;
+}
+
+.reminder-section-contract{
+    flex:none;
+}
+
+.reminder-section-contract .reminder-list{
+    max-height:255px;
+    overflow-y:auto;
+    padding-right:3px;
+}
+
+.reminder-section-activity{
+    flex:none;
+}
+
+.reminder-section-activity .activity-feed{
+    max-height:245px;
+    padding-right:3px;
+}
+
+.reminder-section-map{
+    flex:1;
+    min-height:0;
+}
+
+.tenant-location-map{
+    width:100%;
+    height:100%;
+    min-height:170px;
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+    border:1.5px solid transparent;
+    background:
+        linear-gradient(#0B1220,#0B1220) padding-box,
+        linear-gradient(135deg, rgba(96,165,250,.6) 0%, rgba(59,130,246,.2) 45%, rgba(255,255,255,.1) 100%) border-box;
+    box-shadow:
+        0 20px 44px rgba(2,6,23,.5),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.reminder-section-contract .reminder-list::-webkit-scrollbar,
+.reminder-section-activity .activity-feed::-webkit-scrollbar{
+    width:4px;
+}
+
+.reminder-section-contract .reminder-list::-webkit-scrollbar-thumb,
+.reminder-section-activity .activity-feed::-webkit-scrollbar-thumb{
+    background:transparent;
+    border-radius:20px;
+    transition:background .2s ease;
+}
+
+.reminder-section-contract .reminder-list:hover::-webkit-scrollbar-thumb,
+.reminder-section-activity .activity-feed:hover::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.18);
+}
+
+.reminder-section-contract .reminder-list::-webkit-scrollbar-track,
+.reminder-section-activity .activity-feed::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.reminder-section-contract .reminder-list,
+.reminder-section-activity .activity-feed{
+    scrollbar-width:thin;
+    scrollbar-color:transparent transparent;
+}
+
+.reminder-section-contract .reminder-list:hover,
+.reminder-section-activity .activity-feed:hover{
+    scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+
+/* =====================================================
+   12. PETA "TENANT LOCATION" — TILE, TITIK GLOW, & POPUP
+===================================================== */
+
+.tenant-location-map .leaflet-control-attribution{
+    font-size:8px;
+    line-height:1.4;
+    background:rgba(255,255,255,.75);
+    color:#334155;
+    padding:0 5px;
+    border-radius:4px 0 0 0;
+}
+
+.tenant-location-map .leaflet-control-attribution a{
+    color:#2563EB;
+}
+
+.cts-address-mini-map .leaflet-control-attribution{
+    font-size:9px;
+    background:rgba(255,255,255,.85);
+    padding:0 5px;
+}
+
+.tenant-location-map .leaflet-control-zoom{
+    border:none;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 6px 16px rgba(2,6,23,.35);
+    margin:8px !important;
+}
+
+.tenant-location-map .leaflet-control-zoom a{
+    width:20px !important;
+    height:20px !important;
+    line-height:20px !important;
+    font-size:13px !important;
+    font-weight:600;
+    color:#334155 !important;
+    background:rgba(255,255,255,.92) !important;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    border:none !important;
+    transition:.15s ease;
+}
+
+.tenant-location-map .leaflet-control-zoom a:hover{
+    background:#2563EB !important;
+    color:#fff !important;
+}
+
+.tenant-location-map .leaflet-control-zoom-in{
+    border-bottom:1px solid rgba(15,23,42,.08) !important;
+}
+
+.tenant-glow-marker{
+    position:relative;
+    width:16px;
+    height:16px;
+}
+
+.tenant-glow-marker .dot-core{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:10px;
+    height:10px;
+    margin:-5px 0 0 -5px;
+    border-radius:50%;
+    background:#EF4444;
+    border:2px solid #fff;
+    box-shadow:0 0 0 2px rgba(239,68,68,.25), 0 2px 6px rgba(15,23,42,.35);
+    z-index:2;
+}
+
+.tenant-glow-marker .dot-pulse{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:16px;
+    height:16px;
+    margin:-8px 0 0 -8px;
+    border-radius:50%;
+    background:rgba(239,68,68,.55);
+    animation:tenantDotPulse 2s ease-out infinite;
+    z-index:1;
+}
+
+@keyframes tenantDotPulse{
+    0%{
+        transform:scale(.4);
+        opacity:.8;
+    }
+    70%{
+        transform:scale(2.6);
+        opacity:0;
+    }
+    100%{
+        transform:scale(2.6);
+        opacity:0;
+    }
+}
+
+.tenant-map-popup-compact .leaflet-popup-content-wrapper{
+    border-radius:14px;
+    padding:0;
+    background:rgba(255,255,255,.68);
+    backdrop-filter:blur(18px) saturate(180%);
+    -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.7),
+        0 14px 34px rgba(15,23,42,.22);
+}
+
+.tenant-map-popup-compact .leaflet-popup-content{
+    margin:0;
+    width:auto !important;
+}
+
+.tenant-map-popup-compact .leaflet-popup-tip{
+    background:rgba(255,255,255,.68);
+    backdrop-filter:blur(18px) saturate(180%);
+    -webkit-backdrop-filter:blur(18px) saturate(180%);
+    box-shadow:0 4px 10px rgba(15,23,42,.12);
+}
+
+.tenant-map-popup-compact .leaflet-popup-close-button{
+    top:6px !important;
+    right:6px !important;
+    width:18px !important;
+    height:18px !important;
+    line-height:16px !important;
+    font-size:13px !important;
+    font-weight:700;
+    color:#0F172A !important;
+    background:rgba(255,255,255,.55);
+    border-radius:50%;
+    text-align:center;
+    transition:.15s ease;
+}
+
+.tenant-map-popup-compact .leaflet-popup-close-button:hover{
+    background:rgba(255,255,255,.85);
+    color:#0F172A !important;
+}
+
+.leaflet-popup.popup-status-success .leaflet-popup-content-wrapper{
+    box-shadow:
+        inset 0 3px 0 0 #5294ba8f,
+        inset 0 1px 0 rgba(255,255,255,.7),
+        0 14px 34px rgba(15,23,42,.22);
+}
+
+.leaflet-popup.popup-status-warning .leaflet-popup-content-wrapper{
+    box-shadow:
+        inset 0 3px 0 0 #D97706,
+        inset 0 1px 0 rgba(255,255,255,.7),
+        0 14px 34px rgba(15,23,42,.22);
+}
+
+.tenant-map-popup{
+    padding:11px 12px 11px;
+    max-width:182px;
+    min-width:160px;
+}
+
+.tenant-map-popup-header{
+    display:flex;
+    align-items:flex-start;
+    gap:7px;
+    margin-bottom:7px;
+    padding-right:14px;
+}
+
+.tenant-map-popup-icon{
+    width:20px;
+    height:20px;
+    border-radius:7px;
+    background:linear-gradient(135deg,#5793f4 0%,#e3e5e9 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    margin-top:1px;
+    box-shadow:0 3px 8px rgba(37,99,235,.38);
+}
+
+.tenant-map-popup-icon i{
+    font-size:9px;
+    color:#fff;
+}
+
+.tenant-map-popup-title{
+    font-size:9.5px;
+    font-weight:700;
+    color:#0B0F1A;
+    line-height:1.35;
+    letter-spacing:.1px;
+}
+
+.tenant-map-popup-address{
+    display:flex;
+    align-items:flex-start;
+    gap:5px;
+    margin:0 0 9px;
+    font-size:8px;
+    color:#334155;
+    opacity:.8;
+    line-height:1.5;
+}
+
+.tenant-map-popup-address i{
+    font-size:8px;
+    color:#94A3B8;
+    margin-top:2.5px;
+    flex-shrink:0;
+}
+
+.tenant-map-popup-divider{
+    height:1px;
+    background:linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,.1) 50%, rgba(15,23,42,0) 100%);
+    margin-bottom:9px;
+}
+
+.tenant-map-popup-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+}
+
+.tenant-map-popup-status{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-size:8px;
+    font-weight:700;
+    padding:4px 9px 4px 7px;
+    border-radius:999px;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    white-space:nowrap;
+}
+
+.tenant-map-popup-status .dot{
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:currentColor;
+    flex-shrink:0;
+}
+
+.tenant-map-popup-status.success{
+    background:rgba(22,163,74,.14);
+    color:#15803D;
+}
+
+.tenant-map-popup-status.warning{
+    background:rgba(217,119,6,.14);
+    color:#B45309;
+}
+
+.tenant-map-popup-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:25px;
+    height:25px;
+    flex-shrink:0;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(135deg,#3B82F6 0%,#1D4ED8 100%);
+    color:#fff;
+    font-size:10px;
+    cursor:pointer;
+    transition:.18s ease;
+    box-shadow:0 4px 12px rgba(37,99,235,.4), inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+.tenant-map-popup-btn i{
+    font-size:10px;
+    line-height:1;
+}
+
+.tenant-map-popup-btn:hover{
+    transform:translateY(-1px) scale(1.08);
+    box-shadow:0 6px 16px rgba(37,99,235,.48), inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+/* =====================================================
+   13. DARK MODE — overrides khusus dashboard
+===================================================== */
+
+[data-theme="dark"] .stats-card{
+    background:rgba(17,24,39,.75);
+    border-color:rgba(255,255,255,.08);
+}
+[data-theme="dark"] .stats-card span{ color:#94A3B8; }
+[data-theme="dark"] .stats-card h2{ color:#F1F5F9; }
+[data-theme="dark"] .stats-icon{ background:#1E293B; color:#94A3B8; }
+[data-theme="dark"] .stat-divider{ background:rgba(255,255,255,.08); }
+
+[data-theme="dark"] .tenant-card,
+[data-theme="dark"] .dashboard-card:not(.reminder-card){
+    background:rgba(17,24,39,.75);
+    border-color:rgba(255,255,255,.08);
+}
+[data-theme="dark"] .tenant-title h3,
+[data-theme="dark"] .dashboard-card-title{ color:#F1F5F9; }
+
+[data-theme="dark"] .dash-search-input{ color:#E2E8F0; }
+[data-theme="dark"] .dash-search:hover .dash-search-input,
+[data-theme="dark"] .dash-search:focus-within .dash-search-input{
+    background:#1E293B;
+    border-color:#293548;
+}
+
+[data-theme="dark"] .table-filter{ background:#1E293B; border-color:#293548; color:#E2E8F0; }
+[data-theme="dark"] .tenant-tools .btn-export{ background:#1E293B; border-color:#293548; color:#E2E8F0; }
+
+[data-theme="dark"] .modern-table thead{ background:rgba(17,24,39,.9); }
+[data-theme="dark"] .modern-table thead th{ color:#94A3B8; }
+[data-theme="dark"] .modern-table tbody tr{ border-color:rgba(255,255,255,.06); }
+[data-theme="dark"] .modern-table tbody tr:hover{ background:rgba(79,125,243,.08); }
+[data-theme="dark"] .modern-table tbody td,
+[data-theme="dark"] .tenant-name{ color:#E2E8F0; }
+[data-theme="dark"] .tenant-logo{ background:#1E293B; border-color:#293548; }
+
+[data-theme="dark"] .empty-state-icon{ background:#1E293B; color:#64748B; }
+[data-theme="dark"] .empty-state h4{ color:#E2E8F0; }
+[data-theme="dark"] .empty-state p{ color:#64748B; }
+[data-theme="dark"] .empty-state-search .empty-state-icon{ background:#1E293B; color:#60A5FA; }
+
+[data-theme="dark"] .table-footer{ border-color:rgba(255,255,255,.08); }
+[data-theme="dark"] .table-info{ color:#94A3B8; }
+
+[data-theme="dark"] .analytics-right{ background:#111827; border-color:rgba(255,255,255,.08); }
+[data-theme="dark"] .top-title h5,
+[data-theme="dark"] .tenant-detail strong{ color:#F1F5F9; }
+[data-theme="dark"] .tenant-rank{ background:#1E293B; border-color:#293548; color:#94A3B8; }
+
+[data-theme="dark"] .page-btn{ background:#1E293B; border-color:#293548; color:#E2E8F0; }
+
+/* ====================================================================
+   TAMBAHAN UNTUK ROLE "USER" — tempel di PALING BAWAH dashboard.css
+   (jangan timpa file dashboard.css yang lama, ini cuma tambahan baru)
+   ====================================================================
+   Kenapa perlu ini:
+   - .dashboard-grid-single & .stats-grid-user sudah dipakai di Blade
+     (dashboard.blade.php) tapi belum ada definisinya di CSS manapun,
+     jadi belum ngefek sama sekali.
+   - Tanpa override ini, grid dashboard tetap mereservasi ruang 250px
+     di kanan (untuk Reminder Card yang di-hide untuk user) dan
+     stats-grid tetap 4 kolom walau cuma 1 card yang dirender —
+     itu penyebab tampilan "bolong" di screenshot kamu.
+==================================================================== */
+
+/* ---- 1. Grid utama: satu kolom penuh untuk user (tidak ada sidebar
+   Reminder Card), dibatasi lebar biar tidak terlalu lega di layar besar ---- */
+
+.dashboard-grid-single{
+    grid-template-columns:1fr;
+}
+
+.dashboard-grid-single .dashboard-left{
+    width:100%;
+    max-width:1040px;
+    margin:0 auto;
+}
+
+/* ---- 2. Hero card pengganti stats-grid 4-kolom untuk user ---- */
+
+.user-hero-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    padding:20px 26px;
+    border-radius:16px;
+    background:
+        radial-gradient(120% 160% at 0% 0%, rgba(59,130,246,.14) 0%, rgba(59,130,246,0) 55%),
+        rgba(255,255,255,.75);
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.8),
+        0 1px 2px rgba(15,23,42,.04),
+        0 12px 26px rgba(15,23,42,.06);
+    transition:.25s cubic-bezier(.16,1,.3,1);
+}
+
+.user-hero-card:hover{
+    transform:translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.8),
+        0 2px 4px rgba(15,23,42,.05),
+        0 16px 32px rgba(15,23,42,.08);
+}
+
+.user-hero-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-shrink:0;
+}
+
+.user-hero-icon{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#3B82F6 0%,#1D4ED8 100%);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:21px;
+    flex-shrink:0;
+    box-shadow:0 10px 22px rgba(37,99,235,.28);
+}
+
+.user-hero-label{
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    color:#64748B;
+    letter-spacing:.2px;
+    margin-bottom:2px;
+}
+
+.user-hero-number{
+    margin:0;
+    font-size:28px;
+    font-weight:800;
+    color:#0F172A;
+    line-height:1;
+    letter-spacing:-.5px;
+}
+
+.user-hero-right{
+    text-align:right;
+    padding-left:20px;
+    border-left:1px solid #EEF2F7;
+    min-width:0;
+}
+
+.user-hero-right p{
+    margin:0;
+    font-size:13px;
+    font-weight:700;
+    color:#0F172A;
+}
+
+.user-hero-right span{
+    display:block;
+    margin-top:3px;
+    font-size:11px;
+    color:#94A3B8;
+    max-width:300px;
+}
+
+@media(max-width:640px){
+
+    .user-hero-card{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:14px;
+    }
+
+    .user-hero-right{
+        text-align:left;
+        padding-left:0;
+        border-left:none;
+        border-top:1px solid #EEF2F7;
+        padding-top:12px;
+        width:100%;
+    }
+
+}
+
+/* ---- 3. Subtitle kecil di header tabel, biar area yang tadinya
+   diisi search/filter/export (khusus admin) tidak terasa kosong ---- */
+
+.tenant-subtitle{
+    margin:2px 0 0;
+    font-size:10.5px;
+    color:#94A3B8;
+}
+
+/* ---- 4. Dark mode ---- */
+
+[data-theme="dark"] .user-hero-card{
+    background:
+        radial-gradient(120% 160% at 0% 0%, rgba(59,130,246,.18) 0%, rgba(59,130,246,0) 55%),
+        rgba(17,24,39,.75);
+    border-color:rgba(255,255,255,.08);
+}
+[data-theme="dark"] .user-hero-number{ color:#F1F5F9; }
+[data-theme="dark"] .user-hero-right p{ color:#F1F5F9; }
+[data-theme="dark"] .user-hero-right{ border-color:rgba(255,255,255,.08); }
+[data-theme="dark"] .tenant-subtitle{ color:#64748B; }
+
+/* =====================================================
+   USER DASHBOARD — sesuai mockup
+===================================================== */
+
+.user-welcome{
+    margin-bottom: 20px;
+}
+
+.user-welcome h1{
+    margin: 0 0 4px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -.5px;
+}
+
+.user-welcome p{
+    margin: 0;
+    font-size: 13px;
+    color: #64748B;
+}
+
+.user-top-grid{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: stretch;
+}
+
+.user-card{
+    background: rgba(255,255,255,.85);
+    border: 1px solid #EEF2F7;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.8),
+        0 1px 2px rgba(15,23,42,.04),
+        0 10px 22px rgba(15,23,42,.05);
+}
+
+/* ---- Total Tenant card ---- */
+
+.user-total-label{
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    color: #64748B;
+    text-transform: uppercase;
+}
+
+.user-total-body{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0 18px;
+}
+
+.user-total-number{
+    margin: 0;
+    font-size: 56px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.user-total-icon{
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #EEF4FF;
+    color: #2563EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    flex-shrink: 0;
+}
+
+.user-total-desc{
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #EEF2F7;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #94A3B8;
+}
+
+/* ---- Top 10 Tenant card ---- */
+
+.user-toptenant-card .top-title{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.top-title-icon{
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #FEF3C7;
+    color: #D97706;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.user-toptenant-card .top-title h5{
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 2px;
+}
+
+.user-toptenant-card .top-title small{
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.user-top-table-wrapper{
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.user-top-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-top-table thead th{
+    position: sticky;
+    top: 0;
+    background: #fff;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #EEF2F7;
+}
+
+.user-top-table tbody td{
+    padding: 9px 8px;
+    font-size: 12px;
+    color: #334155;
+    border-bottom: 1px solid #F8FAFC;
+}
+
+.user-top-name{
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.user-top-value{
+    font-weight: 700;
+    color: #2563EB;
+}
+
+.text-right{ text-align: right; }
+
+/* ---- Search box (user, statis — tidak animasi seperti dash-search admin) ---- */
+
+.user-search-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid #E7EAF0;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+}
+
+.user-search-box i{
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+.user-search-box input{
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 12.5px;
+    color: #334155;
+    background: transparent;
+}
+
+.user-search-box input::placeholder{
+    color: #94A3B8;
+}
+
+/* ---- Simplified table (user) ---- */
+
+.user-simple-table th,
+.user-simple-table td{
+    text-align: left !important;
+}
+
+.user-tenant-name{
+    font-size: 12px;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.service-badge{
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.service-badge.dedicated{ background: #DBEAFE; color: #1D4ED8; }
+.service-badge.colocation{ background: #DCFCE7; color: #15803D; }
+.service-badge.managed{ background: #EDE9FE; color: #6D28D9; }
+
+@media (max-width: 900px){
+    .user-top-grid{ grid-template-columns: 1fr; }
+}
+
+/* ---- Dark mode ---- */
+
+[data-theme="dark"] .user-welcome h1{ color: #F1F5F9; }
+[data-theme="dark"] .user-card{ background: rgba(17,24,39,.75); border-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .user-total-number{ color: #F1F5F9; }
+[data-theme="dark"] .user-top-table thead th{ background: #111827; color: #64748B; }
+[data-theme="dark"] .user-top-table tbody td{ color: #E2E8F0; border-color: rgba(255,255,255,.06); }
+[data-theme="dark"] .user-top-name{ color: #F1F5F9; }
+[data-theme="dark"] .user-search-box{ background: #1E293B; border-color: #293548; }
+[data-theme="dark"] .user-search-box input{ color: #E2E8F0; }
+[data-theme="dark"] .user-tenant-name{ color: #F1F5F9; }
+
+/* =====================================================
+   USER LAYOUT — topbar tanpa sidebar (sesuai mockup)
+===================================================== */
+
+.user-layout-body{
+    margin: 0;
+    background: #F4F6F9;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1E293B;
+}
+
+.user-topbar{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 64px;
+    padding: 0 32px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EEF2F7;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.user-topbar-brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.user-topbar-logo{
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.user-topbar-brand-text{
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.user-topbar-brand-text strong{
+    font-size: 13px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.user-topbar-brand-text span{
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: #94A3B8;
+}
+
+.user-topbar-divider{
+    width: 1px;
+    height: 24px;
+    background: #E2E8F0;
+    flex-shrink: 0;
+}
+
+.user-topbar-title{
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.user-topbar-account{
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-topbar-account-text{
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    line-height: 1.25;
+}
+
+.user-topbar-account-text strong{
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.user-topbar-account-text span{
+    font-size: 10.5px;
+    color: #94A3B8;
+}
+
+.user-topbar-avatar{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #0F172A;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.user-main-content{
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 32px 48px;
+}
+
+/* ---- Welcome heading ---- */
+
+.user-welcome{
+    margin-bottom: 18px;
+}
+
+.user-welcome h1{
+    margin: 0 0 3px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -.3px;
+}
+
+.user-welcome p{
+    margin: 0;
+    font-size: 13px;
+    color: #64748B;
+}
+
+/* ---- Top grid: Total Tenant + Top 10 Tenant ---- */
+
+.user-top-grid{
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: stretch;
+}
+
+.user-card{
+    background: #FFFFFF;
+    border: 1px solid #EEF2F7;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 22px rgba(15,23,42,.04);
+}
+
+.user-total-label{
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    color: #64748B;
+    text-transform: uppercase;
+}
+
+.user-total-body{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0 40px;
+}
+
+.user-total-number{
+    margin: 0;
+    font-size: 52px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.user-total-icon{
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: #EAF2FF;
+    color: #3B82F6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.user-total-desc{
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid #EEF2F7;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #94A3B8;
+}
+
+.user-toptenant-card .top-title{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.top-title-icon{
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #FEF3C7;
+    color: #D97706;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.user-toptenant-card .top-title h5{
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 2px;
+}
+
+.user-toptenant-card .top-title small{
+    font-size: 10.5px;
+    color: #94A3B8;
+}
+
+.user-top-table-wrapper{
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.user-top-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-top-table thead th{
+    position: sticky;
+    top: 0;
+    background: #fff;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #EEF2F7;
+    white-space: nowrap;
+}
+
+.user-top-table tbody td{
+    padding: 8px 8px;
+    font-size: 12.5px;
+    color: #334155;
+    border-bottom: 1px solid #F8FAFC;
+    white-space: nowrap;
+}
+
+.user-top-name{
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.user-top-value{
+    font-weight: 700;
+    color: #2563EB;
+}
+
+.text-right{ text-align: right; }
+
+/* ---- Search box ---- */
+
+.user-search-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 14px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #E7EAF0;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+}
+
+.user-search-box i{
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+.user-search-box input{
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 12.5px;
+    color: #334155;
+    background: transparent;
+}
+
+.user-search-box input::placeholder{
+    color: #94A3B8;
+}
+
+/* ---- Tabel Data Tenant (user, 4 kolom — TIDAK memakai .modern-table) ---- */
+
+.user-tenant-card{
+    background: #FFFFFF;
+    border: 1px solid #EEF2F7;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 22px rgba(15,23,42,.04);
+}
+
+.user-simple-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-simple-table th:nth-child(1), .user-simple-table td:nth-child(1){ width: 32%; }
+.user-simple-table th:nth-child(2), .user-simple-table td:nth-child(2){ width: 26%; }
+.user-simple-table th:nth-child(3), .user-simple-table td:nth-child(3){ width: 18%; }
+.user-simple-table th:nth-child(4), .user-simple-table td:nth-child(4){ width: 24%; }
+
+.user-simple-table thead{
+    background: #F8FAFC;
+}
+
+.user-simple-table thead th{
+    padding: 10px 16px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid #EEF2F7;
+    white-space: nowrap;
+}
+
+.user-simple-table tbody tr{
+    border-bottom: 1px solid #F1F5F9;
+    transition: .15s;
+}
+
+.user-simple-table tbody tr:last-child{ border-bottom: none; }
+
+.user-simple-table tbody tr:hover{
+    background: rgba(79,125,243,.03);
+}
+
+.user-simple-table tbody td{
+    padding: 10px 16px;
+    font-size: 12.5px;
+    color: #475569;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.user-tenant-name{
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.service-badge{
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.service-badge.dedicated{ background: #DBEAFE; color: #1D4ED8; }
+.service-badge.colocation{ background: #DCFCE7; color: #15803D; }
+.service-badge.managed{ background: #EDE9FE; color: #6D28D9; }
+
+@media (max-width: 900px){
+    .user-top-grid{ grid-template-columns: 1fr; }
+}
+
+/* ---- Dark mode ---- */
+
+[data-theme="dark"] .user-layout-body{ background: #0B1220; }
+[data-theme="dark"] .user-topbar{ background: #111827; border-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .user-welcome h1{ color: #F1F5F9; }
+[data-theme="dark"] .user-card,
+[data-theme="dark"] .user-tenant-card{ background: #111827; border-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .user-total-number{ color: #F1F5F9; }
+[data-theme="dark"] .user-simple-table thead{ background: #0F172A; }
+[data-theme="dark"] .user-simple-table thead th{ color: #94A3B8; }
+[data-theme="dark"] .user-simple-table tbody td{ color: #CBD5E1; border-color: rgba(255,255,255,.06); }
+[data-theme="dark"] .user-tenant-name{ color: #F1F5F9; }
+[data-theme="dark"] .user-search-box{ background: #1E293B; border-color: #293548; }
+
+/* =====================================================
+   REVISI TOPBAR USER — logo, judul CoreTenant, logout
+===================================================== */
+
+.user-topbar-logo-img{
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.user-topbar-brand-text strong{
+    font-weight: 700; /* turun dari 800, biar tidak terlalu tebal */
+}
+
+.user-topbar-title{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600; /* turun dari 700 */
+    color: #334155;
+}
+
+.user-topbar-title-logo{
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.user-topbar-account{
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-topbar-account-text strong{
+    font-weight: 600; /* turun dari 700 */
+}
+
+.user-logout-form{
+    margin: 0;
+}
+
+.user-logout-btn{
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #E7EAF0;
+    background: #F8FAFC;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.user-logout-btn:hover{
+    background: #FEE2E2;
+    border-color: #FCA5A5;
+    color: #DC2626;
+}
+
+/* =====================================================
+   REVISI FONT WEIGHT — biar tidak terlalu tebal, sesuai mockup
+===================================================== */
+
+.user-welcome h1{
+    font-weight: 700; /* turun dari 800 */
+}
+
+.user-total-number{
+    font-weight: 700; /* turun dari 800 */
+}
+
+.user-simple-table thead th{
+    font-weight: 600; /* turun dari 700 */
+}
+
+.user-tenant-name,
+.user-top-name{
+    font-weight: 600; /* pastikan konsisten, tidak lebih tebal dari ini */
+}
+
+/* =====================================================
+   REVISI ICON "Top 10 Tenant" — bulat, sesuai mockup
+===================================================== */
+
+.top-title-icon{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%; /* dari 9px jadi bulat penuh */
+    background: #FCEEDA;
+    color: #D9822B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   REVISI PAGINATION — dibuat lebih kecil & minimalis
+===================================================== */
+
+.pill-pagination-track{
+    gap: 6px;
+}
+
+.pill-nav-btn{
+    height: 28px;
+    padding: 0 12px;
+    font-size: 10.5px;
+    gap: 4px;
+}
+
+.pill-nav-btn i{
+    font-size: 9.5px;
+}
+
+.pill-page-numbers{
+    gap: 2px;
+}
+
+.pill-page-num{
+    min-width: 24px;
+    height: 24px;
+    font-size: 10.5px;
+}
+
+.pill-page-dots{
+    min-width: 18px;
+    height: 24px;
+    font-size: 10.5px;
+}
+
+/* =====================================================
+   FIX — Total Tenant card: angka benar-benar center vertikal
+===================================================== */
+
+.user-total-card{
+    display: flex;
+    flex-direction: column;
+}
+
+.user-total-card .user-total-body{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 0;
+}
+
+.user-total-card .user-total-desc{
+    margin-top: auto;
+}
+
+/* =====================================================
+   FIX — Pagination benar-benar center
+===================================================== */
+
+.table-footer{
+    display: flex;
+    align-items: center;
+    padding: 9px 13px;
+    border-top: 1px solid #EEF2F7;
+}
+
+.table-footer .table-info{
+    flex-shrink: 0;
+}
+
+.table-footer .table-pagination{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* =====================================================
+   Rank badge Top 10 Tenant (user) — ikon, bukan stiker/emoji
+   Konsisten dengan gaya .tenant-rank di panel admin
+===================================================== */
+
+.user-top-rank-badge{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748B;
+    flex-shrink: 0;
+}
+
+.user-top-rank-badge i{
+    font-size: 11px;
+    color: #fff;
+}
+
+.user-top-rank-badge.rank-1{
+    background: linear-gradient(135deg,#FFCF6B 0%,#F2A25F 100%);
+    border: none;
+}
+
+.user-top-rank-badge.rank-2{
+    background: linear-gradient(135deg,#D7D7DE 0%,#A3A3B0 100%);
+    border: none;
+}
+
+.user-top-rank-badge.rank-3{
+    background: linear-gradient(135deg,#E3A97E 0%,#A9718B 100%);
+    border: none;
+}
+
+/* ---- Dark mode ---- */
+
+[data-theme="dark"] .user-top-rank-badge{
+    background: #1E293B;
+    border-color: #293548;
+    color: #94A3B8;
+}
+
+/* =====================================================
+   TOOLBAR USER — search + filter sejajar (lokasi, rack, layanan)
+===================================================== */
+
+.user-toolbar{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.user-toolbar .user-search-box{
+    flex: 1;
+    min-width: 220px;
+    margin-bottom: 0;
+}
+
+.user-toolbar .table-filter{
+    height: 42px;
+}
+
+@media (max-width: 760px){
+    .user-toolbar{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .user-toolbar .table-filter{
+        width: 100%;
+    }
+}
+
+/* ---- Badge tambahan untuk jenis layanan "VPS" (belum ada sebelumnya) ---- */
+
+.service-badge.vps{ background: #E0F2FE; color: #0369A1; }
+
+[data-theme="dark"] .user-toolbar .table-filter{
+    background: #1E293B;
+    border-color: #293548;
+    color: #E2E8F0;
+}
+
+/* ====================================================================
+   AJAX PAGINATION — efek loading halus
+   ====================================================================
+   Tempel di akhir dashboard.css (atau file CSS manapun yang sudah
+   di-load di halaman dashboard user).
+==================================================================== */
+
+#userTenantCard.is-loading{
+    position: relative;
+    pointer-events: none;
+}
+
+#userTenantCard.is-loading::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    z-index: 5;
+    border-radius: inherit;
+}
+
+#userTenantCard.is-loading .table-wrapper{
+    opacity: .5;
+    transition: opacity .15s ease;
+}
+
+/* ====================================================================
+   AJAX PAGINATION — efek loading halus
+   ====================================================================
+   Tempel di akhir dashboard.css (atau file CSS manapun yang sudah
+   di-load di halaman dashboard user).
+==================================================================== */
+
+#userTenantCard.is-loading,
+#adminTenantCard.is-loading{
+    position: relative;
+    pointer-events: none;
+}
+
+#userTenantCard.is-loading::after,
+#adminTenantCard.is-loading::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    z-index: 5;
+    border-radius: inherit;
+}
+
+#userTenantCard.is-loading .table-wrapper,
+#adminTenantCard.is-loading .table-wrapper{
+    opacity: .5;
+    transition: opacity .15s ease;
+}
+
+/* ===== UPDATE — Stats Card: icon 1 step lebih besar & berwarna,
+   angka & label sedikit lebih besar ===== */
+
+.stats-icon{
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.stats-card span{
+    font-size: 12px;
+}
+
+.stats-card h2{
+    font-size: 21px;
+}
+
+/* Warna per kategori — class blue/green/orange/red sudah ada di blade */
+.stats-card.blue .stats-icon{ background:#EFF6FF; color:#2563EB; }
+.stats-card.green .stats-icon{ background:#ECFDF5; color:#16A34A; }
+.stats-card.orange .stats-icon{ background:#FFF7ED; color:#EA580C; }
+.stats-card.red .stats-icon{ background:#FEF2F2; color:#DC2626; }
+
+.stats-card.blue:hover .stats-icon{ background:#DBEAFE; color:#1D4ED8; }
+.stats-card.green:hover .stats-icon{ background:#D1FAE5; color:#15803D; }
+.stats-card.orange:hover .stats-icon{ background:#FFEDD5; color:#C2410C; }
+.stats-card.red:hover .stats-icon{ background:#FEE2E2; color:#B91C1C; }
+
+/* Dark mode */
+[data-theme="dark"] .stats-card.blue .stats-icon{ background:rgba(37,99,235,.15); color:#60A5FA; }
+[data-theme="dark"] .stats-card.green .stats-icon{ background:rgba(22,163,74,.15); color:#4ADE80; }
+[data-theme="dark"] .stats-card.orange .stats-icon{ background:rgba(234,88,12,.15); color:#FB923C; }
+[data-theme="dark"] .stats-card.red .stats-icon{ background:rgba(220,38,38,.15); color:#F87171; }
+
+
+/* ===== UPDATE — Contract Reminder: warna sesuai tingkat urgensi ===== */
+
+.reminder-card .reminder-item-danger{
+    background: rgba(239,68,68,.12);
+    border-color: rgba(239,68,68,.30);
+}
+.reminder-card .reminder-item-danger:hover{
+    background: rgba(239,68,68,.18);
+}
+.reminder-card .reminder-item-danger .reminder-header i{
+    color: #F87171;
+}
+.reminder-card .reminder-item-danger .reminder-header h6{
+    color: #FECACA;
+}
+
+.reminder-card .reminder-item-warning{
+    background: rgba(245,158,11,.12);
+    border-color: rgba(245,158,11,.28);
+}
+.reminder-card .reminder-item-warning:hover{
+    background: rgba(245,158,11,.18);
+}
+.reminder-card .reminder-item-warning .reminder-header i{
+    color: #FBBF24;
+}
+
+.reminder-card .reminder-item-safe{
+    background: rgba(34,197,94,.10);
+    border-color: rgba(34,197,94,.22);
+}
+.reminder-card .reminder-item-safe:hover{
+    background: rgba(34,197,94,.15);
+}
+.reminder-card .reminder-item-safe .reminder-header i{
+    color: #4ADE80;
+}

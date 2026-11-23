@@ -1,0 +1,160 @@
+/* ====================================================================
+   CONFIRM MODAL — public/css/confirm-modal.css
+   ====================================================================
+   Modal konfirmasi generik (dipakai di Data Tenant untuk konfirmasi
+   hapus, dan di Recycle Bin untuk konfirmasi Restore / Hapus Permanen).
+   Satu partial (resources/views/partials/confirm-modal.blade.php),
+   dipicu lewat atribut data-confirm-* di tag <form>, menggantikan
+   window.confirm() bawaan browser yang tampilannya tidak konsisten
+   dan tidak bisa di-style.
+==================================================================== */
+
+.confirm-modal-overlay{
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.confirm-modal-overlay.show{
+    display:flex;
+}
+
+.confirm-modal-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:rgba(13,15,20,.55);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+}
+
+.confirm-modal-box{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:380px;
+    background:#FFFFFF;
+    border-radius:18px;
+    padding:28px 26px 22px;
+    text-align:center;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);
+    animation:confirmModalIn .25s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes confirmModalIn{
+    from{ opacity:0; transform:translateY(14px) scale(.96); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ================= ICON ================= */
+
+.confirm-modal-icon{
+    width:56px;
+    height:56px;
+    margin:0 auto 16px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+}
+
+.confirm-modal-icon.danger{
+    background:#FEF2F2;
+    color:#DC2626;
+}
+
+.confirm-modal-icon.success{
+    background:#F0FDF4;
+    color:#16A34A;
+}
+
+.confirm-modal-icon.warning{
+    background:#FFFBEB;
+    color:#D97706;
+}
+
+/* ================= TEXT ================= */
+
+.confirm-modal-title{
+    margin:0 0 8px;
+    font-size:16px;
+    font-weight:700;
+    color:#0F172A;
+}
+
+.confirm-modal-message{
+    margin:0 0 22px;
+    font-size:12.5px;
+    line-height:1.55;
+    color:#64748B;
+}
+
+/* ================= BUTTONS ================= */
+
+.confirm-modal-actions{
+    display:flex;
+    gap:10px;
+}
+
+.confirm-modal-btn{
+    flex:1;
+    height:42px;
+    border-radius:12px;
+    border:none;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.confirm-modal-btn.cancel{
+    background:#F1F5F9;
+    color:#334155;
+    border:1px solid #E5E7EB;
+}
+
+.confirm-modal-btn.cancel:hover{
+    background:#E5E9EF;
+}
+
+.confirm-modal-btn.confirm.danger{
+    background:#DC2626;
+    color:#fff;
+    box-shadow:0 10px 22px rgba(220,38,38,.25);
+}
+
+.confirm-modal-btn.confirm.danger:hover{
+    background:#B91C1C;
+}
+
+.confirm-modal-btn.confirm.success{
+    background:#16A34A;
+    color:#fff;
+    box-shadow:0 10px 22px rgba(22,163,74,.25);
+}
+
+.confirm-modal-btn.confirm.success:hover{
+    background:#15803D;
+}
+
+.confirm-modal-btn.confirm.warning{
+    background:#D97706;
+    color:#fff;
+    box-shadow:0 10px 22px rgba(217,119,6,.25);
+}
+
+.confirm-modal-btn.confirm.warning:hover{
+    background:#B45309;
+}
+
+/* loading state saat form sedang submit (klik konfirmasi) */
+
+.confirm-modal-btn.confirm[disabled]{
+    opacity:.7;
+    cursor:not-allowed;
+}

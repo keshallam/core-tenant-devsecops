@@ -1,0 +1,300 @@
+/* ====================================================================
+   RECYCLE BIN — public/css/recycle.css
+   ====================================================================
+   File baru, khusus halaman Recycle Bin (resources/views/tenant/recycle.blade.php).
+   Sebelumnya halaman ini tidak punya CSS sendiri — cuma numpang class
+   Bootstrap/AdminLTE default (.card, .table, .btn-success, dsb) plus
+   beberapa aturan generik (.card-body, .table thead th/td) yang
+   nyasar di designsystem.css. Aturan generik itu sengaja saya biarkan
+   di designsystem.css (dipakai halaman lain juga), file ini hanya
+   berisi hal-hal yang KHUSUS tampilan Recycle Bin, dengan namespace
+   ".recycle-*" supaya tidak bentrok dengan class manapun.
+==================================================================== */
+
+/* =====================================================
+   HEADER HALAMAN
+===================================================== */
+
+.recycle-page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.recycle-page-header h2{
+    margin:0;
+    font-size:18px;
+    font-weight:700;
+    color:#0F172A;
+}
+
+.recycle-page-header p{
+    margin:2px 0 0;
+    font-size:12px;
+    color:#64748B;
+}
+
+.recycle-back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    height:36px;
+    padding:0 16px;
+    border-radius:999px;
+    border:1px solid #E7EAF0;
+    background:#FFFFFF;
+    color:#334155;
+    font-size:12px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.recycle-back-btn:hover{
+    background:#F8FAFC;
+    border-color:#CBD5E1;
+    color:#0F172A;
+}
+
+.recycle-back-btn i{ font-size:12px; }
+
+/* =====================================================
+   CARD (gaya glass, konsisten dengan dashboard)
+===================================================== */
+
+.recycle-card{
+    background:rgba(255,255,255,.7);
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:14px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.7),
+        0 1px 2px rgba(15,23,42,.04),
+        0 12px 28px rgba(15,23,42,.06);
+    overflow:hidden;
+}
+
+.recycle-card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 20px;
+    border-bottom:1px solid #EEF2F7;
+}
+
+.recycle-card-header h5{
+    margin:0;
+    font-size:14px;
+    font-weight:700;
+    color:#0F172A;
+}
+
+.recycle-count-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 11px;
+    border-radius:999px;
+    background:#FEF2F2;
+    color:#DC2626;
+    font-size:11px;
+    font-weight:600;
+}
+
+/* =====================================================
+   TABEL
+===================================================== */
+
+.recycle-table-wrapper{
+    overflow-x:auto;
+}
+
+.recycle-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.recycle-table thead{
+    background:#F8FAFC;
+}
+
+.recycle-table thead th{
+    padding:12px 16px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.3px;
+    text-transform:uppercase;
+    color:#64748B;
+    text-align:left;
+    white-space:nowrap;
+}
+
+.recycle-table thead th:first-child{ text-align:center; width:48px; }
+.recycle-table thead th:last-child{ text-align:center; }
+
+.recycle-table tbody tr{
+    border-top:1px solid #F1F5F9;
+    transition:.2s;
+}
+
+.recycle-table tbody tr:hover{
+    background:rgba(239,68,68,.03);
+}
+
+.recycle-table tbody td{
+    padding:13px 16px;
+    font-size:12.5px;
+    color:#1E293B;
+    vertical-align:middle;
+}
+
+.recycle-table tbody td:first-child{
+    text-align:center;
+    color:#94A3B8;
+    font-size:12px;
+}
+
+.recycle-tenant-name{
+    font-weight:600;
+    color:#0F172A;
+    font-size:12.5px;
+}
+
+.recycle-deleted-at{
+    display:flex;
+    flex-direction:column;
+    line-height:1.35;
+}
+
+.recycle-deleted-at strong{
+    font-size:12px;
+    font-weight:600;
+    color:#334155;
+}
+
+.recycle-deleted-at span{
+    font-size:10.5px;
+    color:#94A3B8;
+}
+
+/* status badge (Sudah / Belum PKS) */
+
+.recycle-status{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:10.5px;
+    font-weight:600;
+}
+
+.recycle-status.success{ background:#DCFCE7; color:#15803D; }
+.recycle-status.warning{ background:#FEF3C7; color:#B45309; }
+
+.recycle-status .dot{
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:currentColor;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.recycle-actions{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+}
+
+.recycle-actions form{ display:inline-flex; }
+
+.recycle-action-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    height:30px;
+    padding:0 12px;
+    border-radius:999px;
+    border:1px solid #E7EAF0;
+    background:#F8FAFC;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+    white-space:nowrap;
+}
+
+.recycle-action-btn i{ font-size:11px; }
+
+.recycle-action-btn.restore{
+    color:#15803D;
+}
+
+.recycle-action-btn.restore:hover{
+    background:#16A34A;
+    border-color:#16A34A;
+    color:#fff;
+}
+
+.recycle-action-btn.delete{
+    color:#DC2626;
+}
+
+.recycle-action-btn.delete:hover{
+    background:#DC2626;
+    border-color:#DC2626;
+    color:#fff;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.recycle-empty{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:64px 20px;
+    text-align:center;
+}
+
+.recycle-empty-icon{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:#F8FAFC;
+    border:1px solid #EEF2F7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    color:#94A3B8;
+}
+
+.recycle-empty h6{
+    margin:0;
+    font-size:13px;
+    font-weight:600;
+    color:#334155;
+}
+
+.recycle-empty p{
+    margin:0;
+    font-size:11.5px;
+    color:#94A3B8;
+}
+
+/* =====================================================
+   RESPONSIVE 
+===================================================== */
+
+@media(max-width:768px){
+    .recycle-table{ min-width:760px; }
+}

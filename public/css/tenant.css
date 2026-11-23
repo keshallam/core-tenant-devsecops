@@ -1,0 +1,1456 @@
+/* ==========================================
+            TOOLBAR DATA TENANT
+========================================== */
+.breadcrumb-custom{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:13px;
+
+    color:#64748B;
+
+    margin-top:6px;
+
+}
+
+.breadcrumb-custom a{
+
+    text-decoration:none;
+
+    color:#64748B;
+
+}
+
+.breadcrumb-custom a:hover{
+
+    color:#2563EB;
+
+}
+
+.breadcrumb-custom span{
+
+    color:#0F172A;
+
+    font-weight:600;
+
+}
+
+.tenant-card-body{
+
+    padding:0;
+
+}
+
+.tenant-page-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:12px;
+
+}
+
+.tenant-page-header h1{
+
+    font-size:16px;
+    font-weight:700;
+    color:#0F172A;
+
+    margin-bottom:6px;
+    line-height:1.3;
+
+}
+
+.tenant-page-header p{
+
+    font-size:13px;
+    color:#64748B;
+
+    margin:0;
+
+}
+
+/* ======================================================
+   UPDATED — Tombol "Tambah Tenant" — versi PREMIUM
+   Diganti dari pill biru solid (#2563EB, terasa generik/
+   template) menjadi solid near-black dengan "chip" ikon bulat
+   terpisah dari teks. Kesan lebih clean & mewah, senada dengan
+   look admin dashboard yang sudah didominasi putih + slate,
+   bukan menambah satu lagi elemen biru terang.
+====================================================== */
+
+.btn-add-tenant{
+
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+
+    height:38px;
+    padding:0 16px 0 6px;
+
+    background:#0F172A;
+    color:#fff;
+    border:none;
+    border-radius:999px;
+
+    text-decoration:none;
+
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.2px;
+
+    box-shadow:
+        0 1px 2px rgba(15,23,42,.08),
+        0 10px 24px rgba(15,23,42,.18);
+
+    transition:background .2s ease, box-shadow .2s ease, transform .18s ease;
+
+}
+
+.btn-add-tenant .btn-icon-chip{
+
+    width:26px;
+    height:26px;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.14);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+    flex-shrink:0;
+
+    transition:background .2s ease, transform .2s ease;
+
+}
+
+.btn-add-tenant i{
+
+    font-size:11px;
+
+}
+
+.btn-add-tenant:hover{
+
+    background:#1E293B;
+    color:#fff;
+
+    transform:translateY(-1px);
+
+    box-shadow:
+        0 2px 4px rgba(15,23,42,.1),
+        0 14px 30px rgba(15,23,42,.24);
+
+}
+
+.btn-add-tenant:hover .btn-icon-chip{
+
+    background:rgba(255,255,255,.22);
+    transform:rotate(90deg);
+
+}
+
+.btn-add-tenant:active{
+
+    transform:translateY(0) scale(.97);
+
+}
+
+.tenant-toolbar{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:8px 0 0 0;
+    flex-wrap:wrap;
+
+}
+
+/* ======================================================
+   UPDATED — Search kecil di toolbar (kalau dipakai)
+   Sama seperti .table-search di bawah: default hanya ikon,
+   melebar + muncul border/placeholder saat hover / fokus.
+====================================================== */
+
+.toolbar-search{
+
+    position:relative;
+
+    width:38px;
+    height:35px;
+
+    display:flex;
+    align-items:center;
+
+    background:#fff;
+    border:1px solid transparent;
+    border-radius:14px;
+
+    overflow:hidden;
+    cursor:pointer;
+
+    transition:width .28s cubic-bezier(.4,0,.2,1),
+               border-color .2s ease,
+               box-shadow .2s ease;
+
+}
+
+.toolbar-search i{ /*untuk icon search*/
+
+    position:absolute;
+    left:13px;
+
+    color:#94A3B8;
+    font-size:11px;
+
+    pointer-events:none;
+    transition:color .2s ease, left .2s ease;
+
+}
+
+.toolbar-search input{ /*untuk font search*/
+
+    width:100%;
+    height:100%;
+
+    border:none;
+    outline:none;
+    background:transparent;
+
+    padding-left:34px;
+    padding-right:12px;
+
+    font-size:12px;
+
+    opacity:0;
+    transition:opacity .18s ease;
+
+}
+
+.toolbar-search:hover,
+.toolbar-search:focus-within{
+
+    width:210px;
+    border-color:#E5E7EB;
+    box-shadow:0 2px 8px rgba(15,23,42,.04);
+
+}
+
+.toolbar-search:hover i,
+.toolbar-search:focus-within i{
+
+    color:#4F7DF3;
+    left:15px;
+
+}
+
+.toolbar-search:hover input,
+.toolbar-search:focus-within input{
+
+    opacity:1;
+
+}
+
+.toolbar-search:focus-within{
+
+    border-color:#4F7DF3;
+    box-shadow:0 0 0 4px rgba(79,125,243,.10);
+
+}
+
+.toolbar-select{
+
+    width:125px;
+    height:35px;
+
+    border:1px solid #E5E7EB;
+    border-radius:14px;
+
+    padding:0 11px;
+    font-size:11px;
+
+    background:#fff;
+
+}
+
+/* ======================================================
+   UPDATED — Tombol "Refresh"
+   Bentuk & tinggi disamakan dengan .btn-filter (pill 999px,
+   38px) supaya keduanya terlihat satu pasang tombol yang
+   konsisten di footer filter — warnanya tetap netral/putih
+   karena ini aksi sekunder, bukan aksi utama.
+====================================================== */
+
+.btn-refresh{
+
+    height:38px;
+
+    padding:0 16px;
+
+    border:1px solid #E2E8F0;
+
+    background:#FFFFFF;
+
+    color:#475569;
+
+    border-radius:999px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:12.5px;
+
+    font-weight:600;
+
+    letter-spacing:.2px;
+
+    cursor:pointer;
+
+    transition:background .2s ease, border-color .2s ease, color .2s ease, transform .18s ease;
+
+}
+
+.btn-refresh i{
+
+    font-size:11px;
+
+}
+
+.btn-refresh:hover{
+
+    background:#F8FAFC;
+
+    border-color:#CBD5E1;
+
+    color:#0F172A;
+
+    transform:translateY(-1px);
+
+}
+
+.btn-refresh:active{
+
+    transform:translateY(0) scale(.97);
+
+}
+
+/* ======================================================
+   UPDATED — Tombol "Terapkan Filter" — versi PREMIUM
+   Satu keluarga dengan .btn-add-tenant / .btn-save: solid
+   near-black, pill penuh, chip ikon bulat terpisah dari teks.
+   Berdampingan dengan .btn-refresh yang tetap netral/putih,
+   supaya hierarkinya jelas — Refresh = sekunder, Terapkan
+   Filter = aksi utama.
+====================================================== */
+
+.btn-filter{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    height:38px;
+
+    padding:0 16px 0 6px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:#0F172A;
+
+    color:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.2px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 1px 2px rgba(15,23,42,.08),
+        0 8px 20px rgba(15,23,42,.18);
+
+    transition:background .2s ease, box-shadow .2s ease, transform .18s ease;
+
+}
+
+.btn-filter .btn-icon-chip{
+
+    width:24px;
+    height:24px;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.14);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:10px;
+    flex-shrink:0;
+
+    transition:background .2s ease, transform .2s ease;
+
+}
+
+.btn-filter i{
+
+    font-size:11px;
+
+}
+
+.btn-filter:hover{
+
+    background:#1E293B;
+
+    transform:translateY(-1px);
+
+    box-shadow:
+        0 2px 4px rgba(15,23,42,.1),
+        0 12px 26px rgba(15,23,42,.24);
+
+}
+
+.btn-filter:hover .btn-icon-chip{
+
+    background:rgba(255,255,255,.22);
+    transform:scale(1.1);
+
+}
+
+.btn-filter:active{
+
+    transform:translateY(0) scale(.97);
+
+}
+
+.btn-export{
+
+    height:32px;
+
+    padding:0 14px;
+
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+    box-sizing:border-box;
+
+    transition:.25s;
+
+}
+
+.btn-export i{
+
+    font-size:12px;
+    line-height:1;
+
+}
+
+.btn-export:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.btn-export.excel{
+
+    border:1px solid #BBF7D0;
+
+    background:#fff;
+
+    color:#16A34A;
+
+}
+
+.btn-export.pdf{
+
+    border:1px solid #FECACA;
+
+    background:#fff;
+
+    color:#DC2626;
+
+}
+
+
+
+/* =====================================================
+                    TABLE
+===================================================== */
+.tenant-table-card{
+
+    background:#fff;
+
+    border:1px solid #EEF2F7;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 24px rgba(15,23,42,.04);
+
+    margin-top:24px;
+    margin-bottom: 20px;
+
+}
+
+.tenant-table-wrapper{
+
+    overflow-x:hidden;
+    border:0px solid #EEF2F7;
+    padding:10px 7px;
+
+}
+
+.tenant-table{
+
+    width:100%;
+    table-layout:fixed;
+    border-collapse:collapse;
+    background:#fff;
+
+}
+
+.tenant-table thead{
+
+    background:#F8FAFC;
+
+}
+
+.tenant-table thead th{
+
+    background:#F8FAFC;
+
+    padding:10px 12px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    color:#64748B;
+
+    text-transform:none;
+
+    border-bottom:1px solid #EEF2F7;
+
+    white-space:nowrap;
+    text-align:center;
+
+}
+
+.tenant-logo{
+
+    width:32px;
+
+    height:32px;
+
+    border-radius:10px;
+
+    flex-shrink:0;
+
+    overflow:hidden;
+
+}
+
+.tenant-logo img{
+
+    width:35px;
+
+    height:35px;
+
+    object-fit:cover;
+
+}
+
+/* Kolom No */
+.tenant-table tbody td:nth-child(1){
+    text-align:center;
+}
+
+/* Nama Tenant */
+.tenant-table tbody td:nth-child(2){
+    text-align:left;
+    padding:8px 10px;
+}
+
+/* PIC */
+.tenant-table tbody td:nth-child(3){
+    text-align:center;
+}
+
+/* No HP */
+.tenant-table tbody td:nth-child(4){
+    text-align:center;
+}
+
+/* Instansi */
+.tenant-table tbody td:nth-child(5){
+    text-align:center;
+}
+
+/* Status */
+.tenant-table tbody td:nth-child(6){
+    text-align:center;
+}
+
+/* Berakhir Kontrak */
+.tenant-table tbody td:nth-child(7){
+    text-align:center;
+}
+
+/* Aksi */
+.tenant-table tbody td:nth-child(8){
+    text-align:center;
+}
+
+.tenant-table tbody tr{
+
+    transition:.2s;
+
+}
+
+.tenant-table tbody tr:hover{
+
+    background:#F8FAFC;
+
+    transition:.2s;
+
+}
+
+.tenant-name{
+
+    font-size:11px;
+
+    font-weight:600;
+
+    line-height:1.2;
+
+    margin-bottom:4px;
+
+}
+/* ==========================================
+            STATUS BADGE
+========================================== */
+
+.status-badge{
+
+    padding:3px 7px;
+
+    border-radius:999px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    font-size:10px;
+
+    font-weight:500;
+
+}
+.status-badge.success{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+}
+
+.status-badge.warning{
+
+    background:#FEF3C7;
+
+    color:#B45309;
+
+}
+
+.dot{
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:currentColor;
+
+}
+
+/* ==========================================
+            ACTION BUTTON
+========================================== */
+
+.table-actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.action-btn{
+
+    width:30px;
+
+    height:30px;
+
+    border-radius:10px;
+
+    border:1px solid #E5E7EB;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#fff;
+
+    transition:.25s;
+
+}
+
+.action-btn i{
+
+    font-size:12px;
+
+}
+
+/* VIEW */
+
+.action-btn.view{
+
+    color:#2563EB;
+
+}
+
+.action-btn.view:hover{
+
+    background:#2563EB;
+
+    color:#fff;
+
+    border-color:#2563EB;
+
+}
+
+/* EDIT */
+
+.action-btn.edit{
+
+    color:#D97706;
+
+}
+
+.action-btn.edit:hover{
+
+    background:#F59E0B;
+
+    color:#fff;
+
+    border-color:#F59E0B;
+
+}
+
+/* DELETE */
+
+.action-btn.delete{
+
+    color:#DC2626;
+
+}
+
+.action-btn.delete:hover{
+
+    background:#DC2626;
+
+    color:#fff;
+
+    border-color:#DC2626;
+
+}
+
+/* =====================================================
+                BADGE INSTANSI
+===================================================== */
+
+.institution-badge{
+
+    padding:3px 7px;
+
+    border-radius:999px;
+
+    font-size:10px;
+
+    font-weight:500;
+
+}
+
+/* Pemerintahan */
+
+.institution-badge.government{
+
+    background:#F3E8FF;
+
+    color:#7C3AED;
+
+}
+
+/* BUMN */
+
+.institution-badge.bumn{
+
+    background:#DBEAFE;
+
+    color:#2563EB;
+
+}
+
+/* BUMD */
+
+.institution-badge.bumd{
+
+    background:#DCFCE7;
+
+    color:#16A34A;
+
+}
+
+/* Swasta */
+
+.institution-badge.private{
+
+    background:#F1F5F9;
+
+    color:#475569;
+
+}
+
+/* Lainnya */
+
+.institution-badge.other{
+
+    background:#FFEDD5;
+
+    color:#EA580C;
+
+}
+
+/* ==========================================
+            TABLE FOOTER
+========================================== */
+.filter-footer{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:22px;
+
+}
+.tenant-table-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:0px;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+    padding:10px 24px;
+    border-top:1px solid #EEF2F7;
+
+}
+
+.table-info{
+
+    font-size:12px;
+
+    color:#64748B;
+
+}
+
+.table-info strong{
+
+    color:#0F172A;
+
+}
+
+.table-pagination{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.table-limit select{
+
+    height:30px;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:10px;
+
+    padding:0 14px;
+
+    background:#fff;
+
+    font-size:12px;
+
+}
+
+/* =====================================================
+                    FILTER CARD
+===================================================== */
+
+.tenant-filter-card{
+
+    background:#fff;
+
+    border:1px solid #E5E7EB;
+    box-shadow:0 8px 25px rgba(15,23,42,.04);
+    border-radius:12px;
+
+    margin-bottom:24px;
+
+    overflow:visible;
+
+}
+
+.tenant-filter-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:4px 18px;
+
+    cursor:pointer;
+
+}
+
+.tenant-filter-title{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:15px;
+    font-weight:600;
+    color:#0F172A;
+
+}
+
+.tenant-filter-header span{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#64748B;
+
+    letter-spacing:.2px;
+
+}
+
+.tenant-filter-header i{
+
+    font-size:14px;
+
+    color:#64748B;
+
+    margin-right:8px;
+
+}
+
+.filter-toggle{
+
+    width:36px;
+    height:36px;
+
+    border:none;
+    background:#F8FAFC;
+
+    border-radius:10px;
+
+    transition:.3s;
+
+}
+
+.filter-toggle:hover{
+
+    background:#EEF2FF;
+
+}
+
+.tenant-filter-body{
+
+    max-height:0;
+
+    opacity:0;
+
+    overflow:hidden;
+
+    padding:0 22px;
+
+    transition:
+        max-height .35s ease,
+        opacity .25s ease,
+        padding .35s ease;
+
+}
+
+.tenant-filter-body.show{
+
+    max-height:500px;
+
+    opacity:1;
+
+    padding:0px 24px 18px;
+
+}
+
+/* ==========================
+        SERVICE BADGE
+========================== */
+
+.service-badge{
+
+    display:inline-block;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    background:#EFF6FF;
+
+    color:#2563EB;
+
+    font-size:11px;
+
+    font-weight:600;
+
+}
+
+.tenant-info{
+
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+
+}
+
+.tenant-location{
+
+    margin-top:2px;
+
+    font-size:10px;
+
+    color:#64748B;
+
+}
+
+.tenant-location i{
+
+    margin-right:5px;
+    font-size:10px;
+
+    color:#2563EB;
+
+}
+
+.tenant-rack{
+
+    margin-top:4px;
+
+    font-size:10px;
+
+    color:#64748B;
+
+}
+
+.service-mini{
+
+    display:inline-block;
+
+    margin-left:6px;
+
+    padding:2px 8px;
+
+    background:#EEF4FF;
+
+    color:#2563EB;
+
+    border-radius:999px;
+
+    font-size:9px;
+
+    font-weight:500;
+
+}
+
+/* ==========================================
+            TABLE HEADER
+========================================== */
+
+.tenant-table-header{
+
+    display:flex;
+    border-radius:10px;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:13px 28px;
+
+    border-bottom:1px solid #EEF2F7;
+
+    background:#fff;
+
+}
+.table-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.table-title-icon{
+
+    width:38px;
+
+    height:38px;
+
+    border-radius:10px;
+
+    background:#F8FAFC;
+
+    border:1px solid #E5E7EB;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.table-title-icon i{
+
+    font-size:14px;
+
+    color:#64748B;
+
+}
+.table-title span{
+
+    margin:0;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:14px;
+    font-weight:650;
+
+    color:#1E293B;
+
+}
+
+.table-title p{
+
+    margin:4px 0 0;
+
+    font-size:13px;
+
+    color:#64748B;
+
+}
+
+.table-toolbar{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-end;
+
+    gap:16px;
+
+    flex:1;
+
+}
+
+/* ======================================================
+   UPDATED — "Cari tenant, PIC, nomor PKS..." (Daftar Tenant)
+   Dulu: box search selalu full-width (290px) dengan placeholder
+   selalu tampil. Sekarang: defaultnya cuma ikon bulat kecil
+   tanpa border/box. Saat kursor diarahkan (hover) ATAU search
+   sedang difokus (:focus-within, supaya tetap terbuka waktu
+   user mengetik), box melebar smooth, border tipis + placeholder
+   baru muncul.
+====================================================== */
+
+.table-search{
+
+    position:relative;
+
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+
+    background:#fff;
+
+    border:1px solid transparent;
+
+    border-radius:10px;
+
+    overflow:hidden;
+    cursor:pointer;
+
+    transition:
+        width .28s cubic-bezier(.4,0,.2,1),
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+.table-search i{
+
+    position:absolute;
+
+    left:13px;
+
+    font-size:11px;
+
+    color:#94A3B8;
+
+    pointer-events:none;
+
+    transition:color .2s ease, left .2s ease;
+
+}
+
+.table-search input{
+
+    width:100%;
+    height:100%;
+
+    border:none;
+    outline:none;
+
+    background:transparent;
+
+    padding-left:38px;
+    padding-right:16px;
+
+    font-size:11px;
+    font-weight:500;
+
+    color:#334155;
+
+    opacity:0;
+
+    transition:opacity .18s ease;
+
+}
+
+.table-search input::placeholder{
+
+    color:#94A3B8;
+
+}
+
+.table-search:hover,
+.table-search:focus-within{
+
+    width:260px;
+
+    border-color:#E7EDF7;
+
+    box-shadow:0 2px 8px rgba(15,23,42,.04);
+
+}
+
+.table-search:hover i,
+.table-search:focus-within i{
+
+    color:#4F7DF3;
+    left:16px;
+
+}
+
+.table-search:hover input,
+.table-search:focus-within input{
+
+    opacity:1;
+
+}
+
+/*Hasilnya ketika search diklik nanti ada glow biru tipis seperti Figma atau Notion.*/
+.table-search:focus-within{
+
+    border-color:#4F7DF3;
+
+    box-shadow:0 0 0 4px rgba(79,125,243,.10);
+
+}
+
+/* ==========================================
+            FILTER GRID
+========================================== */
+
+.filter-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,minmax(150px,1fr));
+
+    column-gap:12px;
+
+    row-gap:20px;
+
+    align-items:end;
+
+}
+
+.form-group-modern{
+
+    display:flex;
+
+    flex-direction:column;
+    min-width:0;
+
+}
+
+.filter-select{
+
+    display:block;
+
+    width:150px;
+
+    min-width:0;
+
+    height:38px;
+
+    padding:0 14px;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:10px;
+
+    background:#fff;
+    font-size: 12px;
+    color:#8696ac;
+
+    box-sizing:border-box;
+
+}
+
+.filter-grid > *{
+
+    min-width:0;
+
+}
+
+.filter-select:hover{
+
+    border-color:#A5B4FC;
+
+}
+
+.filter-select:focus{
+
+    outline:none;
+
+    border-color:#4F7DF3;
+
+    box-shadow:0 0 0 4px rgba(79,125,243,.10);
+
+}
+
+
+@media (max-width:992px){
+
+    .filter-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .filter-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    /* Di layar sempit, hover tidak relevan (touchscreen) —
+       biarkan search full-width dari awal supaya tetap mudah
+       dipakai tanpa perlu "hover" dulu. */
+    .table-search{
+        width:100%;
+    }
+
+    .table-search input{
+        opacity:1;
+    }
+
+}
+
+.detail-icon{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:12px;
+
+    background:#EEF4FF;
+
+    color:#2563EB;
+
+}

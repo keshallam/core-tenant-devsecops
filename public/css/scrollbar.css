@@ -1,0 +1,182 @@
+/* ====================================================================
+   SCROLLBAR.CSS — CoreTenant
+   ====================================================================
+   Scrollbar modern & minimal untuk seluruh halaman (vertical & horizontal):
+   - Tipis, ujung membulat (pill), tanpa panah/tombol khas Windows.
+   - Track selalu transparan (menyatu dengan background).
+   - Thumb TRANSPARAN saat diam, baru muncul halus (fade-in) saat area
+     yang bisa discroll di-hover ATAU sedang aktif discroll — jadi
+     kesan "hilang saat diam" tercapai murni pakai CSS, tanpa JS.
+   - Berlaku untuk browser Chromium/Safari (::-webkit-scrollbar) dan
+     Firefox (scrollbar-width/scrollbar-color) sekaligus.
+
+   Cara pasang: include file ini di layout master (app.blade.php /
+   layouts/app.blade.php), taruh SETELAH designsystem.css supaya bisa
+   override warna scrollbar sesuai konteks (sidebar gelap vs card
+   putih) lewat class yang sudah ada.
+==================================================================== */
+
+/* =====================================================
+   1. DEFAULT — BERLAKU DI SEMUA ELEMEN
+===================================================== */
+
+html{
+    scroll-behavior:smooth;
+}
+
+*{
+    /* Firefox: thumb & track transparan by default */
+    scrollbar-width:thin;
+    scrollbar-color:transparent transparent;
+}
+
+*:hover{
+    /* Firefox: baru muncul saat hover elemen yang scroll-nya aktif */
+    scrollbar-color:rgba(100,116,139,.38) transparent;
+}
+
+/* Chromium / Safari / Edge */
+
+*::-webkit-scrollbar{
+    width:7px;
+    height:7px;
+}
+
+*::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+*::-webkit-scrollbar-thumb{
+    background-color:transparent;
+    border-radius:999px;
+    border:2px solid transparent;
+    background-clip:padding-box;
+    transition:background-color .25s ease;
+}
+
+*:hover::-webkit-scrollbar-thumb{
+    background-color:rgba(100,116,139,.35);
+}
+
+*::-webkit-scrollbar-thumb:hover{
+    background-color:rgba(100,116,139,.55);
+}
+
+*::-webkit-scrollbar-corner{
+    background:transparent;
+}
+
+/* =====================================================
+   2. SIDEBAR — background gelap, thumb versi putih transparan
+===================================================== */
+
+.sidebar{
+    scrollbar-color:transparent transparent;
+}
+
+.sidebar:hover{
+    scrollbar-color:rgba(255,255,255,.22) transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+    background-color:transparent;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb{
+    background-color:rgba(255,255,255,.22);
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover{
+    background-color:rgba(255,255,255,.38);
+}
+
+/* =====================================================
+   3. AREA GELAP LAIN (reminder-card, analytics-card, dsb)
+===================================================== */
+
+.reminder-card .dashboard-card-body,
+.analytics-card{
+
+    scrollbar-color:transparent transparent;
+
+}
+
+.reminder-card .dashboard-card-body:hover,
+.analytics-card:hover{
+
+    scrollbar-color:rgba(255,255,255,.25) transparent;
+
+}
+
+.reminder-card .dashboard-card-body::-webkit-scrollbar-thumb,
+.analytics-card::-webkit-scrollbar-thumb{
+
+    background-color:transparent;
+
+}
+
+.reminder-card .dashboard-card-body:hover::-webkit-scrollbar-thumb,
+.analytics-card:hover::-webkit-scrollbar-thumb{
+
+    background-color:rgba(255,255,255,.25);
+
+}
+
+/* =====================================================
+   4. SCROLLBAR LEBIH TIPIS UNTUK LIST KECIL DI DALAM CARD
+   (top-tenant-list, location-tenant-list, export-body, dsb)
+===================================================== */
+
+.top-tenant-list,
+.location-tenant-list,
+.export-body,
+.export-columns-panel,
+.detail-modal .modal-body{
+
+    scrollbar-width:thin;
+
+}
+
+.top-tenant-list::-webkit-scrollbar,
+.location-tenant-list::-webkit-scrollbar,
+.export-body::-webkit-scrollbar,
+.export-columns-panel::-webkit-scrollbar,
+.detail-modal .modal-body::-webkit-scrollbar{
+
+    width:5px;
+    height:5px;
+
+}
+
+/* =====================================================
+   5. TABEL DENGAN SCROLL HORIZONTAL
+   (tenant-table-wrapper, table-wrapper, recycle-table-wrapper)
+===================================================== */
+
+.tenant-table-wrapper,
+.table-wrapper,
+.recycle-table-wrapper{
+
+    scrollbar-width:thin;
+
+}
+
+.tenant-table-wrapper::-webkit-scrollbar,
+.table-wrapper::-webkit-scrollbar,
+.recycle-table-wrapper::-webkit-scrollbar{
+
+    height:6px;
+
+}
+
+/* =====================================================
+   6. RESPECT "REDUCE MOTION"
+===================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    html{ scroll-behavior:auto; }
+
+    *::-webkit-scrollbar-thumb{ transition:none; }
+
+}

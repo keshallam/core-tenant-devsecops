@@ -1,0 +1,88 @@
+.document-link{
+
+    display:block;
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    color:#64748B;
+
+    text-decoration:none;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    transition:.2s;
+
+}
+
+.document-link:hover{
+
+    color:#f92b2b;
+    text-decoration:underline;
+
+}
+
+/* ===============================
+        Upload File
+================================ */
+
+.btn-upload-outline.upload{
+
+    background:#fff;
+    border:1.5px solid #4F7DF3;
+    color:#4F7DF3;
+
+}
+
+.btn-upload-outline.upload:hover{
+
+    background:#4F7DF3;
+    color:#fff;
+
+}
+
+/* ===============================
+        Replace File
+================================ */
+.btn-upload-outline.replace{
+
+    background:#F8FAFC;
+
+    border:1px solid #CBD5E1;
+
+    color:#64748B;
+
+}
+
+.btn-upload-outline.replace:hover{
+
+    background:#EFF6FF;
+
+    border-color:#4F7DF3;
+
+    color:#2563EB;
+
+}
+
+/* ==========================
+        Upload Icon
+========================== */
+
+.upload-icon.empty{
+
+    background:#F8FAFC;
+    color:#94A3B8;
+
+}
+
+.upload-icon.uploaded{
+
+    background:#FEF2F2;
+    color:#DC2626;
+
+}
