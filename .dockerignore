@@ -1,0 +1,25 @@
+# Jangan pernah masukkan rahasia, data asli, atau artefak lokal ke image
+.git
+.github
+.env
+.env.*
+!.env.example
+docker/*.env
+docker/nginx/certs
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+storage/app/public/*
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+bootstrap/cache/*.php
+*.zip
+*.log
+.phpunit.cache
+.vscode
+.idea

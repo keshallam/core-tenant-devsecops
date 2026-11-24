@@ -6,22 +6,29 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Kolom email dan email_verified_at sudah dibuat oleh create_users_table.
+     * Setiap kolom dicek dulu supaya migration bisa dijalankan dari basis data kosong.
+     */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('email')->unique()->nullable()->after('username');
-            $table->timestamp('email_verified_at')->nullable()->after('email');
-            $table->string('default_password')->nullable();
+            if (! Schema::hasColumn('users', 'email')) {
+                $table->string('email')->unique()->nullable()->after('username');
+            }
+            if (! Schema::hasColumn('users', 'email_verified_at')) {
+                $table->timestamp('email_verified_at')->nullable()->after('email');
+            }
+            if (! Schema::hasColumn('users', 'default_password')) {
+                $table->string('default_password')->nullable();
+            }
         });
     }
 
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn([
-                'email',
-                'email_verified_at',
-            ]);
+            $table->dropColumn(['email', 'email_verified_at']);
         });
     }
 };
