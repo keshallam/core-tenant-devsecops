@@ -1,0 +1,172 @@
+# ==========================================================================
+#  CORE Tenant - Pipeline DevSecOps (GitHub Actions)
+#
+#  Alur (fail-fast): job tahap 1 berjalan PARALEL. Jika salah satu gagal,
+#  job build & scan image TIDAK dijalankan.
+#
+#   Tahap 1 (paralel) : secrets  | sast  | sca  | iac
+#   Tahap 2           : build image (app + web)
+#   Tahap 3           : scan image (Trivy)
+#
+#  Quality gate: pipeline gagal bila ditemukan
+#   - rahasia (Gitleaks)                       -> secrets
+#   - temuan Semgrep tingkat ERROR             -> sast
+#   - kerentanan dependensi HIGH/CRITICAL      -> sca
+#   - check Checkov yang FAILED                -> iac
+#   - kerentanan image HIGH/CRITICAL           -> image-scan
+# ==========================================================================
+name: DevSecOps Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege untuk token pipeline
+permissions:
+  contents: read
+
+# Efisiensi: batalkan run lama jika ada push baru ke branch yang sama
+concurrency:
+  group: devsecops-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1a. Secrets detection - memeriksa seluruh riwayat commit
+  # ------------------------------------------------------------------
+  secrets:
+    name: Secrets (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ------------------------------------------------------------------
+  # 1b. SAST - analisis statis kode sumber
+  # ------------------------------------------------------------------
+  sast:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep scan (laporan lengkap)
+        run: semgrep scan --config auto --json --output semgrep.json || true
+      - name: Quality gate - gagal bila ada temuan ERROR
+        run: semgrep scan --config auto --severity ERROR --error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: laporan-semgrep
+          path: semgrep.json
+
+  # ------------------------------------------------------------------
+  # 1c. SCA - kerentanan dependensi Composer & npm
+  # ------------------------------------------------------------------
+  sca:
+    name: SCA (Trivy fs + composer audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: composer audit (laporan, tidak menghentikan pipeline)
+        run: |
+          docker run --rm -v "$PWD:/app" -w /app composer:2 \
+            audit --locked --format=plain > composer-audit.txt 2>&1 || true
+          cat composer-audit.txt
+      - name: Quality gate - Trivy fs HIGH/CRITICAL
+        run: |
+          docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs /src \
+            --scanners vuln --severity HIGH,CRITICAL \
+            --exit-code 1 --format table
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: laporan-composer-audit
+          path: composer-audit.txt
+
+  # ------------------------------------------------------------------
+  # 1d. IaC scan - Dockerfile & workflow CI
+  # ------------------------------------------------------------------
+  iac:
+    name: IaC (Checkov)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkov - Dockerfile & GitHub Actions
+        run: |
+          docker run --rm -v "$PWD:/tf" bridgecrew/checkov:3.4.8 \
+            -d /tf --framework dockerfile,github_actions --compact
+
+  # ------------------------------------------------------------------
+  # 2. Build image - hanya jika semua gate tahap 1 lolos (fail-fast)
+  # ------------------------------------------------------------------
+  build:
+    name: Build image
+    needs: [secrets, sast, sca, iac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build core-app
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: app
+          tags: core-tenant/app:${{ github.sha }}
+          outputs: type=docker,dest=/tmp/core-app.tar
+          cache-from: type=gha,scope=app
+          cache-to: type=gha,mode=max,scope=app
+      - name: Build core-web
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: web
+          tags: core-tenant/web:${{ github.sha }}
+          outputs: type=docker,dest=/tmp/core-web.tar
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images
+          path: /tmp/core-*.tar
+          retention-days: 1
+
+  # ------------------------------------------------------------------
+  # 3. Container image scanning
+  # ------------------------------------------------------------------
+  image-scan:
+    name: Image scan (Trivy)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: images
+          path: /tmp/images
+      - name: Quality gate - Trivy image HIGH/CRITICAL
+        run: |
+          for img in core-app core-web; do
+            echo "=== Scan $img ==="
+            docker run --rm -v /tmp/images:/in -v "$PWD:/src" aquasec/trivy:latest image \
+              --input /in/$img.tar --scanners vuln,secret \
+              --severity HIGH,CRITICAL --exit-code 1 \
+              --ignorefile /src/.trivyignore || exit 1
+          done
