@@ -14,4 +14,14 @@ class VerifyCsrfToken extends Middleware
     protected $except = [
         //
     ];
+
+    /**
+     * DevSecOps (hasil OWASP ZAP "Cookie No HttpOnly Flag"): jangan kirim cookie
+     * XSRF-TOKEN yang bisa dibaca JavaScript. Aplikasi ini tidak memakai
+     * axios/fetch untuk request POST/PUT/DELETE; semua form memakai @csrf
+     * (field tersembunyi _token), sehingga cookie tersebut tidak diperlukan.
+     *
+     * @var bool
+     */
+    protected $addHttpCookie = false;
 }
