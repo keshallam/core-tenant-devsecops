@@ -89,7 +89,8 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs /src \
             --scanners vuln --severity HIGH,CRITICAL \
-            --exit-code 1 --format table
+            --exit-code 1 --format table \
+            --ignorefile /src/.trivyignore
       - uses: actions/upload-artifact@v7
         if: always()
         with:
