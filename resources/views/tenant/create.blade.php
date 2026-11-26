@@ -11,6 +11,18 @@
 
 <div class="tenant-create-container">
 
+    {{-- F2 (DevSecOps): tampilkan pesan validasi (mis. foto bukan JPG/PNG atau > 2 MB) --}}
+    @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+            <strong>Data belum tersimpan:</strong>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     {{-- HEADER --}}
     <div class="tenant-create-header">
 
@@ -97,7 +109,7 @@
                     id="tenant_photo"
                     name="tenant_photo"
                     hidden
-                    accept="image/*">
+                    accept=".jpg,.jpeg,.png">
 
             </div>
 

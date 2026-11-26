@@ -107,6 +107,30 @@ class TenantController extends Controller
         return view('tenant.create');
     }
 
+    /**
+     * F2 (DevSecOps): aturan validasi berkas unggahan, dipakai di store() DAN
+     * update(). Sebelumnya foto tidak divalidasi sama sekali dan dokumen di
+     * update() juga tidak divalidasi, sehingga berkas apa pun (termasuk .php)
+     * bisa tersimpan di disk public. Laravel memberi ekstensi berdasarkan
+     * isi berkas, jadi berkas PHP tersimpan sebagai *.php.
+     */
+    private function uploadRules(): array
+    {
+        $pdf = 'nullable|file|mimes:pdf|max:10240';
+
+        return [
+            'tenant_photo'     => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'pks_document'     => $pdf,
+            'akta_document'    => $pdf,
+            'sk_document'      => $pdf,
+            'npwp_document'    => $pdf,
+            'nib_document'     => $pdf,
+            'ktp_document'     => $pdf,
+            'izin_document'    => $pdf,
+            'profile_document' => $pdf,
+        ];
+    }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -123,15 +147,7 @@ class TenantController extends Controller
             'tanggal_pks'      => 'nullable|date',
             'nilai_abonemen'   => 'nullable',
             'pks_status' => 'required',
-            'pks_document'     => 'nullable|file|mimes:pdf|max:10240',
-            'akta_document'    => 'nullable|file|mimes:pdf|max:10240',
-            'sk_document'      => 'nullable|file|mimes:pdf|max:10240',
-            'npwp_document'    => 'nullable|file|mimes:pdf|max:10240',
-            'nib_document'     => 'nullable|file|mimes:pdf|max:10240',
-            'ktp_document'     => 'nullable|file|mimes:pdf|max:10240',
-            'izin_document'    => 'nullable|file|mimes:pdf|max:10240',
-            'profile_document' => 'nullable|file|mimes:pdf|max:10240',
-        ]);
+        ] + $this->uploadRules());
 
         $photo = null;
 
@@ -285,7 +301,7 @@ class TenantController extends Controller
             'contract_end'    => 'nullable',
 
             'notes'           => 'nullable',
-        ]);
+        ] + $this->uploadRules());
 
         // Update foto
         if ($request->hasFile('tenant_photo')) {
