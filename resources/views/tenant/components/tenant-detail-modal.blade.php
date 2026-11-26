@@ -639,6 +639,15 @@
 
     }
 
+    // F4 (DevSecOps): ubah karakter HTML khusus menjadi entitas agar data dari
+    // pengguna (nama tenant, alamat, dll.) tampil sebagai TEKS, bukan dieksekusi
+    // sebagai HTML/JavaScript (mencegah Stored XSS).
+    function escapeHtml(value){
+        return String(value ?? '').replace(/[&<>"']/g, function(c){
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
+    }
+
     function docIcon(fileName){
         const ext = (fileName || '').split('.').pop().toLowerCase();
         if(ext === 'pdf') return 'bi-file-earmark-pdf-fill';
@@ -655,8 +664,8 @@
         document.getElementById('detail_photo').src =
             data.tenant_photo ? '/storage/'+data.tenant_photo : 'https://placehold.co/200x200?text=Tenant';
 
-        document.getElementById('detail_name').innerHTML = data.tenant_name ?? '-';
-        document.getElementById('detail_name_info').innerHTML = data.tenant_name ?? '-';
+        document.getElementById('detail_name').textContent = data.tenant_name ?? '-';
+        document.getElementById('detail_name_info').textContent = data.tenant_name ?? '-';
 
         const statusEl = document.getElementById('detail_header_status');
 
@@ -668,31 +677,31 @@
             statusEl.className = 'tdp-badge tdp-pending';
         }
 
-        document.getElementById('detail_subtitle').innerHTML =
+        document.getElementById('detail_subtitle').textContent =
             [data.institution, data.room_name, data.service_type].filter(Boolean).join(' • ') || '-';
 
-        document.getElementById('detail_instansi').innerHTML = data.institution ?? '-';
+        document.getElementById('detail_instansi').textContent = data.institution ?? '-';
         document.getElementById('detailRoom').innerText = data.room_name ?? '-';
         document.getElementById('detailRack').innerText = data.rack_number ?? '-';
         document.getElementById('detailService').innerText = data.service_type ?? '-';
-        document.getElementById('detail_pic').innerHTML = data.pic_name ?? '-';
-        document.getElementById('detail_phone').innerHTML = data.pic_phone ?? '-';
+        document.getElementById('detail_pic').textContent = data.pic_name ?? '-';
+        document.getElementById('detail_phone').textContent = data.pic_phone ?? '-';
 
-        document.getElementById('detail_pks').innerHTML = data.pks_number ?? '-';
-        document.getElementById('detail_tanggal_pks').innerHTML = formatTanggal(data.tanggal_pks);
-        document.getElementById('detail_status').innerHTML = data.pks_status === 'Sudah' ? 'Sudah PKS' : 'Belum PKS';
+        document.getElementById('detail_pks').textContent = data.pks_number ?? '-';
+        document.getElementById('detail_tanggal_pks').textContent = formatTanggal(data.tanggal_pks);
+        document.getElementById('detail_status').textContent = data.pks_status === 'Sudah' ? 'Sudah PKS' : 'Belum PKS';
 
-        document.getElementById('detail_start').innerHTML = formatTanggal(data.contract_start);
-        document.getElementById('detail_end').innerHTML = formatTanggal(data.contract_end);
+        document.getElementById('detail_start').textContent = formatTanggal(data.contract_start);
+        document.getElementById('detail_end').textContent = formatTanggal(data.contract_end);
 
         const sisa = sisaKontrak(data.contract_end);
         const daysEl = document.getElementById('detail_days_badge');
         daysEl.innerHTML = sisa.text;
         daysEl.className = sisa.cls;
 
-        document.getElementById('detail_abonemen').innerHTML = formatRupiah(data.nilai_abonemen);
-        document.getElementById('detail_alamat').innerHTML = data.alamat ?? '-';
-        document.getElementById('detail_notes').innerHTML = data.notes ?? '-';
+        document.getElementById('detail_abonemen').textContent = formatRupiah(data.nilai_abonemen);
+        document.getElementById('detail_alamat').textContent = data.alamat ?? '-';
+        document.getElementById('detail_notes').textContent = data.notes ?? '-';
 
         // ================= DOKUMEN =================
 
@@ -715,17 +724,17 @@
                         </div>
 
                         <div class="tdp-doc-info">
-                            <strong>${doc.document_type}</strong>
-                            <small>${doc.file_name}</small>
+                            <strong>${escapeHtml(doc.document_type)}</strong>
+                            <small>${escapeHtml(doc.file_name)}</small>
                         </div>
 
                         <div class="tdp-doc-actions">
 
-                            <a href="{{ url('/tenant-document') }}/${doc.id}" target="_blank" class="tdp-doc-btn preview" title="Lihat">
+                            <a href="{{ url('/tenant-document') }}/${encodeURIComponent(doc.id)}" target="_blank" class="tdp-doc-btn preview" title="Lihat">
                                 <i class="bi bi-eye"></i>
                             </a>
 
-                            <a href="{{ url('/tenant-document') }}/${doc.id}?download=1" class="tdp-doc-btn download" title="Unduh">
+                            <a href="{{ url('/tenant-document') }}/${encodeURIComponent(doc.id)}?download=1" class="tdp-doc-btn download" title="Unduh">
                                 <i class="bi bi-download"></i>
                             </a>
 

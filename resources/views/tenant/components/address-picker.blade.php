@@ -312,10 +312,15 @@
 
             const label = item.display_name || item.address || item.formatted || 'Alamat tidak diketahui';
 
+            // F12: label berasal dari API pihak ketiga (LocationIQ) -> escape sebelum masuk innerHTML
+            const safeLabel = String(label).replace(/[&<>"']/g, function (c) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+            });
+
             return `
                 <div class="address-suggestion-item" data-index="${index}">
                     <i class="bi bi-geo-alt"></i>
-                    <span>${label}</span>
+                    <span>${safeLabel}</span>
                 </div>`;
 
         }).join('');

@@ -585,15 +585,22 @@ function openLocationOverlay(location){
             : 'Belum ada tenant terdaftar';
     }
 
+    // F4: escape data tenant sebelum dimasukkan ke innerHTML (cegah Stored XSS)
+    function escapeHtml(value){
+        return String(value ?? '').replace(/[&<>"']/g, function(c){
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
+    }
+
     if(tenants.length){
         locationTenantGrid.innerHTML = tenants.map(function(tenant, index){
             return `
                 <div class="location-tenant-row" style="animation-delay:${index * 40}ms">
                     <div class="location-tenant-icon"><i class="bi bi-building"></i></div>
                     <div class="location-tenant-info">
-                        <div class="location-tenant-name">${tenant.tenant_name}</div>
+                        <div class="location-tenant-name">${escapeHtml(tenant.tenant_name)}</div>
                         <div class="location-tenant-rack">
-                            <i class="bi bi-hdd-rack"></i> No. Rack: ${tenant.rack_number ?? '-'}
+                            <i class="bi bi-hdd-rack"></i> No. Rack: ${escapeHtml(tenant.rack_number ?? '-')}
                         </div>
                     </div>
                 </div>

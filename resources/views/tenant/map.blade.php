@@ -218,6 +218,13 @@
         const markerById = {};
         const bounds = [];
 
+        // F4: escape data tenant sebelum dimasukkan ke HTML popup (cegah Stored XSS)
+        function escapeHtml(value){
+            return String(value ?? '').replace(/[&<>"']/g, function(c){
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+            });
+        }
+
         tenants.forEach(function (tenant) {
             const lat = parseFloat(tenant.latitude);
             const lng = parseFloat(tenant.longitude);
@@ -231,11 +238,11 @@
 
             marker.bindPopup(`
                 <div class="tmap-popup">
-                    <strong>${tenant.tenant_name}</strong>
-                    <p>${tenant.alamat ?? '-'}</p>
+                    <strong>${escapeHtml(tenant.tenant_name)}</strong>
+                    <p>${escapeHtml(tenant.alamat ?? '-')}</p>
                     <div class="tmap-popup-footer">
                         <span class="tmap-popup-status ${statusClass}">${statusLabel}</span>
-                        <span class="tmap-popup-inst">${tenant.institution ?? '-'}</span>
+                        <span class="tmap-popup-inst">${escapeHtml(tenant.institution ?? '-')}</span>
                     </div>
                 </div>
             `, { maxWidth: 220, minWidth: 180 });
