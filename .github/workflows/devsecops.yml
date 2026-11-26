@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v2
@@ -60,12 +60,12 @@ jobs:
     container:
       image: semgrep/semgrep
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Semgrep scan (laporan lengkap)
         run: semgrep scan --config auto --json --output semgrep.json || true
       - name: Quality gate - gagal bila ada temuan ERROR
         run: semgrep scan --config auto --severity ERROR --error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: laporan-semgrep
@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: composer audit (laporan, tidak menghentikan pipeline)
         run: |
           docker run --rm -v "$PWD:/app" -w /app composer:2 \
@@ -90,7 +90,7 @@ jobs:
           docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs /src \
             --scanners vuln --severity HIGH,CRITICAL \
             --exit-code 1 --format table
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: laporan-composer-audit
@@ -104,7 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Checkov - Dockerfile & GitHub Actions
         run: |
           docker run --rm -v "$PWD:/tf" bridgecrew/checkov:3.4.8 \
@@ -119,7 +119,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: docker/setup-buildx-action@v3
       - name: Build core-app
         uses: docker/build-push-action@v6
@@ -141,7 +141,7 @@ jobs:
           outputs: type=docker,dest=/tmp/core-web.tar
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: images
           path: /tmp/core-*.tar
@@ -156,8 +156,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
         with:
           name: images
           path: /tmp/images

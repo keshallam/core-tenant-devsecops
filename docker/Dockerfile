@@ -26,6 +26,9 @@ RUN npm run build
 # --------------------------------------------------------------------------
 FROM php:${PHP_VERSION}-fpm-alpine AS app
 
+# Patch keamanan paket OS (mis. libxml2 CVE-2026-86144 dari scan Trivy)
+RUN apk upgrade --no-cache
+
 # Ekstensi PHP yang dibutuhkan Laravel, dompdf, dan PhpSpreadsheet
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions pdo_mysql gd zip intl bcmath opcache exif
@@ -54,6 +57,10 @@ RUN sed -i 's/\r$//' /usr/local/bin/entrypoint && chmod 755 /usr/local/bin/entry
 # Least privilege: proses berjalan sebagai www-data, bukan root
 USER www-data
 EXPOSE 9000
+
+# Health check bawaan image (Checkov CKV_DOCKER_2): PHP-FPM menerima koneksi di port 9000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD php -r 'exit(@fsockopen("127.0.0.1", 9000) ? 0 : 1);'
 ENTRYPOINT ["entrypoint"]
 CMD ["php-fpm"]
 
@@ -61,6 +68,16 @@ CMD ["php-fpm"]
 # Stage 3: core-web (Nginx, berjalan sebagai user non-root)
 # --------------------------------------------------------------------------
 FROM nginxinc/nginx-unprivileged:stable-alpine AS web
+
+# Patch keamanan paket OS, lalu kembali ke user non-root bawaan image (UID 101)
+USER root
+RUN apk upgrade --no-cache
+USER 101
+
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=assets /app/public /var/www/html/public
 EXPOSE 8080 8443
+
+# Health check bawaan image (Checkov CKV_DOCKER_2): endpoint /healthz di port 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1

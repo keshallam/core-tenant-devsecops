@@ -1,1 +1,29 @@
-# Daftar CVE yang diterima risikonya (risk acceptance), wajib disertai alasan.
+# ==========================================================================
+#  CORE Tenant - Daftar kerentanan yang DITERIMA risikonya (risk acceptance)
+#
+#  Aturan:
+#   - Setiap entri wajib punya alasan, mitigasi, dan tanggal kedaluwarsa (exp:).
+#   - Setelah tanggal exp, Trivy kembali melaporkan temuan -> wajib ditinjau ulang.
+#   - Hanya untuk temuan yang TIDAK punya perbaikan yang kompatibel.
+#  Ditinjau: 2026-11-24
+# ==========================================================================
+
+# --- laravel/framework 10.50.4 -------------------------------------------
+# CRLF injection pada aturan validasi bawaan "email".
+# Alasan  : perbaikan hanya ada di Laravel >= 12.60; cabang 10.x sudah EOL.
+#           Upgrade mayor Laravel di luar cakupan proyek (temuan F10).
+# Mitigasi: semua aturan "email" di app/Http ditambah 'not_regex:/[\r\n]/'
+#           sehingga input berisi karakter baris baru ditolak.
+GHSA-5vg9-5847-vvmq exp:2027-02-28
+CVE-2026-48019 exp:2027-02-28
+
+# --- phpoffice/phpspreadsheet 5.8.1 ----------------------------------------
+# XXE / DoS di komponen PEMBACA (XmlScanner, ODS Reader).
+# Alasan  : versi perbaikan (>= 5.10) mewajibkan PHP 8.2, sedangkan lingkungan
+#           development (Laragon) masih PHP 8.1.
+# Mitigasi: CORE Tenant hanya memakai Writer\Xlsx (ekspor) di TenantController;
+#           tidak ada fitur yang membaca/mengimpor file spreadsheet dari pengguna,
+#           sehingga kode rentan tidak terjangkau (reachability analysis).
+CVE-2026-108357 exp:2027-02-28
+CVE-2026-108358 exp:2027-02-28
+CVE-2026-108359 exp:2027-02-28

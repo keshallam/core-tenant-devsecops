@@ -56,6 +56,7 @@
             "dont-discover": []
         }
     },
+    
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
@@ -63,6 +64,23 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "platform": {
+            "php": "8.1.10"
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-yxbx-3c9s-cjt9": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore).",
+                    "PKSA-b41t-wbzk-9q51": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore).",
+                    "PKSA-d5tc-s1qs-h781": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore).",
+                    "PKSA-3r5d-mb8f-1qw9": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore).",
+                    "PKSA-m5cs-t1y6-qpcs": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore).",
+                    "PKSA-mdq4-51ck-6kdq": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore).",
+                    "PKSA-8qx3-n5y5-vvnd": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore).",
+                    "PKSA-w7xr-vk7n-rstm": "Laravel 10 EOL: tanpa patch di cabang 10.x. Dimitigasi & dipantau Trivy (lihat .trivyignore)."
+                }
+            }
         }
     },
     "minimum-stability": "stable",
