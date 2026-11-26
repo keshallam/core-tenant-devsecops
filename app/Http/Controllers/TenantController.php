@@ -227,7 +227,8 @@ class TenantController extends Controller
 
                 $file = $request->file($field);
 
-                $path = $file->store('tenant-documents', 'public');
+                // F3: dokumen disimpan di disk PRIVAT (storage/app), bukan public
+                $path = $file->store('tenant-documents', 'local');
 
                 TenantDocument::create([
 
@@ -368,12 +369,18 @@ class TenantController extends Controller
 
                 $file = $request->file($field);
 
-                $path = $file->store('tenant-documents', 'public');
+                // F3: dokumen disimpan di disk PRIVAT (storage/app), bukan public
+                $path = $file->store('tenant-documents', 'local');
 
                 $document = TenantDocument::firstOrNew([
                     'tenant_id'     => $tenant->id,
                     'document_type' => $type,
                 ]);
+
+                // F9: hapus berkas lama yang diganti agar tidak menjadi sampah/yatim
+                if ($document->exists && $document->file_path) {
+                    \Storage::disk('local')->delete($document->file_path);
+                }
 
                 $document->file_name = $file->getClientOriginalName();
                 $document->file_path = $path;
@@ -433,6 +440,11 @@ class TenantController extends Controller
 
             \Storage::disk('public')->delete($tenant->tenant_photo);
 
+        }
+
+        // F9: hapus juga berkas dokumen tenant (sebelumnya tertinggal di disk)
+        foreach ($tenant->documents as $document) {
+            \Storage::disk('local')->delete($document->file_path);
         }
 
         $tenant->forceDelete();

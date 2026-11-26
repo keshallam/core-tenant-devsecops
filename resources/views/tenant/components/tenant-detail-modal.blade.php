@@ -721,11 +721,11 @@
 
                         <div class="tdp-doc-actions">
 
-                            <a href="/storage/${doc.file_path}" target="_blank" class="tdp-doc-btn preview" title="Lihat">
+                            <a href="{{ url('/tenant-document') }}/${doc.id}" target="_blank" class="tdp-doc-btn preview" title="Lihat">
                                 <i class="bi bi-eye"></i>
                             </a>
 
-                            <a href="/storage/${doc.file_path}" download class="tdp-doc-btn download" title="Unduh">
+                            <a href="{{ url('/tenant-document') }}/${doc.id}?download=1" class="tdp-doc-btn download" title="Unduh">
                                 <i class="bi bi-download"></i>
                             </a>
 

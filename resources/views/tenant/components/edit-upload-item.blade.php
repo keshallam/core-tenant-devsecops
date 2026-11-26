@@ -30,7 +30,7 @@ $document = $tenant->documents
 
                 <a
                     id="{{ $name }}-filename"
-                    href="{{ $document ? asset('storage/'.$document->file_path) : '#' }}"
+                    href="{{ $document ? route('tenant.document.show', $document) : '#' }}"
                     target="_blank"
                     class="{{ $document ? 'document-link' : 'text-muted document-link' }}">
 

@@ -10,6 +10,7 @@ use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\TenantMapController; 
+use App\Http\Controllers\TenantDocumentController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -54,6 +55,10 @@ Route::middleware(['auth'])->group(function () {
             ->name('tenant.map');
             
         Route::resource('tenant', TenantController::class);
+
+        // F3: dokumen tenant hanya bisa dibuka lewat route ini (login + admin)
+        Route::get('/tenant-document/{document}', [TenantDocumentController::class, 'show'])
+            ->name('tenant.document.show');
 
         // Reminder
         Route::get('/reminder-kontrak', [ReminderController::class, 'index'])
