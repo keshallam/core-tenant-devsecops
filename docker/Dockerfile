@@ -65,17 +65,28 @@ ENTRYPOINT ["entrypoint"]
 CMD ["php-fpm"]
 
 # --------------------------------------------------------------------------
-# Stage 3: core-web (Nginx, berjalan sebagai user non-root)
+# Stage 3: core-web (Nginx, berjalan sebagai user non-root UID 101)
+#
+# Memakai image resmi nginx yang dipin ke 1.30.7 (rilis 18 Nov 2026, menutup
+# CVE-2026-123007/123633 HTTP/2, 118899 TLS, dll.). Image nginx-unprivileged
+# belum merilis versi ini, sehingga mode non-root dikonfigurasi manual di sini.
 # --------------------------------------------------------------------------
-FROM nginxinc/nginx-unprivileged:stable-alpine AS web
+FROM nginx:1.30.7-alpine AS web
 
-# Patch keamanan paket OS, lalu kembali ke user non-root bawaan image (UID 101)
-USER root
-RUN apk upgrade --no-cache
-USER 101
+# Patch paket OS + ubah ke mode non-root:
+#  - hapus direktif "user" (tidak relevan bila proses sudah non-root)
+#  - file PID dipindah ke /tmp (tmpfs, karena root filesystem read-only)
+#  - direktori cache diberikan ke UID 101 (user nginx)
+RUN apk upgrade --no-cache \
+ && sed -i -e '/^user /d' -e 's,^pid .*,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf \
+ && chown -R 101:0 /var/cache/nginx \
+ && chmod -R g+w /var/cache/nginx
 
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=assets /app/public /var/www/html/public
+
+# Least privilege: Nginx berjalan sebagai UID 101, bukan root
+USER 101
 EXPOSE 8080 8443
 
 # Health check bawaan image (Checkov CKV_DOCKER_2): endpoint /healthz di port 8080
