@@ -6,7 +6,7 @@
 #
 #   Tahap 1 (paralel) : secrets  | sast  | sca  | iac
 #   Tahap 2           : build image (app + web)
-#   Tahap 3           : scan image (Trivy)
+#   Tahap 3 (paralel) : scan image (Trivy) | DAST (OWASP ZAP)
 #
 #  Quality gate: pipeline gagal bila ditemukan
 #   - rahasia (Gitleaks)                       -> secrets
@@ -14,6 +14,7 @@
 #   - kerentanan dependensi HIGH/CRITICAL      -> sca
 #   - check Checkov yang FAILED                -> iac
 #   - kerentanan image HIGH/CRITICAL           -> image-scan
+#   - alert ZAP risiko High                    -> dast
 # ==========================================================================
 name: DevSecOps Pipeline
 
@@ -171,3 +172,75 @@ jobs:
               --severity HIGH,CRITICAL --exit-code 1 \
               --ignorefile /src/.trivyignore || exit 1
           done
+
+  # ------------------------------------------------------------------
+  # 4. DAST - OWASP ZAP baseline terhadap aplikasi yang berjalan
+  #    (paralel dengan image-scan agar pipeline tetap cepat)
+  # ------------------------------------------------------------------
+  dast:
+    name: DAST (OWASP ZAP)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: images
+          path: /tmp/images
+
+      - name: Muat image hasil build
+        run: |
+          docker load -i /tmp/images/core-app.tar
+          docker load -i /tmp/images/core-web.tar
+          docker tag core-tenant/app:${{ github.sha }} core-tenant/app:local
+          docker tag core-tenant/web:${{ github.sha }} core-tenant/web:local
+
+      - name: Siapkan env & sertifikat sementara (khusus CI, dibuang setelah job)
+        run: |
+          DBPASS=$(openssl rand -hex 16)
+          ROOTPASS=$(openssl rand -hex 16)
+          ADMINPASS=$(openssl rand -hex 12)
+          cp docker/mysql.env.example docker/mysql.env
+          sed -i "s|^MYSQL_PASSWORD=.*|MYSQL_PASSWORD=$DBPASS|; s|^MYSQL_ROOT_PASSWORD=.*|MYSQL_ROOT_PASSWORD=$ROOTPASS|" docker/mysql.env
+          cp docker/app.env.example docker/app.env
+          sed -i "s|^APP_KEY=.*|APP_KEY=base64:$(openssl rand -base64 32)|; s|^DB_PASSWORD=.*|DB_PASSWORD=$DBPASS|; s|^ADMIN_SEED_PASSWORD=.*|ADMIN_SEED_PASSWORD=$ADMINPASS|; s|^APP_URL=.*|APP_URL=https://core-web:8443|" docker/app.env
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
+            -keyout docker/nginx/certs/core-tenant.key -out docker/nginx/certs/core-tenant.crt \
+            -subj "/CN=core-web"
+          chmod 644 docker/nginx/certs/core-tenant.key
+
+      - name: Jalankan aplikasi (Docker Compose)
+        run: |
+          docker compose up -d --no-build --wait --wait-timeout 300
+          docker compose exec -T core-app php artisan migrate --force
+          docker compose ps
+
+      - name: OWASP ZAP baseline scan
+        run: |
+          mkdir -p zap && chmod 777 zap
+          docker run --rm --network core-tenant_net_front -v "$PWD/zap:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+            -t https://core-web:8443 -m 2 -I \
+            -r zap-report.html -J zap-report.json -w zap-report.md
+
+      - name: Quality gate - gagal bila ada alert risiko HIGH
+        run: |
+          HIGH=$(jq '[.site[].alerts[] | select(.riskcode == "3")] | length' zap/zap-report.json)
+          MED=$(jq '[.site[].alerts[] | select(.riskcode == "2")] | length' zap/zap-report.json)
+          echo "Alert ZAP -> High: $HIGH, Medium: $MED"
+          cat zap/zap-report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$HIGH" -gt 0 ]; then
+            echo "::error::ZAP menemukan $HIGH alert risiko High"
+            exit 1
+          fi
+
+      - name: Log aplikasi bila gagal
+        if: failure()
+        run: docker compose logs --tail 50
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: laporan-zap
+          path: zap/
