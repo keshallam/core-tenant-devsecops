@@ -317,8 +317,7 @@
                                     data-name="{{ $user->name }}"
                                     data-username="{{ $user->username }}"
                                     data-email="{{ $user->email }}"
-                                    data-role="{{ $user->role }}"
-                                    data-default-password="{{ $user->default_password }}">
+                                    data-role="{{ $user->role }}">
                                     <i class="bi bi-pencil"></i>
                                 </button>
 
@@ -403,18 +402,6 @@
                     <input type="email" name="email" id="userEmail" class="um-input" required>
                 </div>
 
-                <div class="um-field mb-3" id="currentPasswordGroup" style="display:none;">
-                    <label>Password Saat Ini</label>
-                    <div class="um-current-password">
-                        <i class="bi bi-lock-fill um-lock-icon"></i>
-                        <input type="text" id="currentPassword" readonly>
-                        <button type="button" class="um-copy-btn" id="copyCurrentPassword" title="Salin password">
-                            <i class="bi bi-clipboard"></i>
-                        </button>
-                    </div>
-                    <small class="um-hint">Password default akun ini (referensi, bukan wajib diisi).</small>
-                </div>
-
                 <div class="um-field mb-3">
                     <label>
                         Password Baru
@@ -467,14 +454,11 @@
     const usernameInput               = document.getElementById('userUsername');
     const emailInput                   = document.getElementById('userEmail');
     const passwordInput                 = document.getElementById('userPassword');
-    const currentPasswordGroup           = document.getElementById('currentPasswordGroup');
-    const currentPassword                 = document.getElementById('currentPassword');
     const passwordHint                     = document.getElementById('userPasswordHint');
     const passwordRequiredMark               = document.getElementById('userPasswordRequiredMark');
     const roleInput                            = document.getElementById('userRole');
     const roleButtons                           = document.querySelectorAll('.um-role-btn');
     const eyeToggle                              = document.getElementById('togglePasswordVisibility');
-    const copyBtn                                 = document.getElementById('copyCurrentPassword');
 
     const storeUrl = "{{ route('user-management.store') }}";
     const baseUrl  = "{{ url('management-user') }}"; // sesuaikan kalau prefix URL kamu beda
@@ -512,25 +496,11 @@
         });
     }
 
-    if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-            if (!currentPassword.value) return;
-            navigator.clipboard.writeText(currentPassword.value).then(function () {
-                const original = copyBtn.innerHTML;
-                copyBtn.innerHTML = '<i class="bi bi-check2"></i>';
-                setTimeout(function () { copyBtn.innerHTML = original; }, 1200);
-            });
-        });
-    }
-
     function resetToCreateMode(){
         form.action = storeUrl;
         methodInput.value = 'POST';
         modalTitle.textContent = 'Tambah User';
         form.reset();
-
-        currentPasswordGroup.style.display = 'none';
-        currentPassword.value = '';
 
         passwordInput.type = 'password';
         if (eyeToggle) eyeToggle.innerHTML = '<i class="bi bi-eye"></i>';
@@ -562,7 +532,6 @@
             const username       = this.dataset.username;
             const email          = this.dataset.email;
             const role           = this.dataset.role;
-            const defaultPassword = this.dataset.defaultPassword;
 
             form.action = baseUrl + '/' + id;
             methodInput.value = 'PUT';
@@ -572,11 +541,6 @@
             usernameInput.value = username;
             emailInput.value    = email;
             setRole(role);
-
-            currentPasswordGroup.style.display = 'block';
-            currentPassword.value = defaultPassword && defaultPassword.length
-                ? defaultPassword
-                : 'Tidak tersedia';
 
             passwordInput.value = '';
             passwordInput.type = 'password';

@@ -20,15 +20,9 @@ class PasswordController extends Controller
             'password' => ['required', Password::defaults(), 'confirmed'],
         ]);
 
-        // UPDATED: selain mengganti password (Hash::make aman digabung
-        // dengan cast 'password' => 'hashed' di model — Laravel otomatis
-        // skip re-hash kalau nilainya sudah berupa hash), kita simpan
-        // juga salinan teks polosnya ke default_password. Supaya field
-        // "Password Saat Ini" di panel Management User tetap akurat
-        // walau user ganti password sendiri lewat halaman Profile.
+        // F1: password hanya disimpan sebagai hash (tanpa salinan teks polos).
         $request->user()->update([
             'password' => Hash::make($validated['password']),
-            'default_password' => $validated['password'],
         ]);
 
         return back()->with('status', 'password-updated');

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -70,27 +71,26 @@ class UserManagementController extends Controller
             'role.required'       => 'Role wajib dipilih.',
         ]);
 
-        User::create([
+        // F1: password hanya disimpan sebagai hash bcrypt (cast 'hashed').
+        // Tidak ada lagi salinan teks polos (kolom default_password dihapus).
+        $newUser = User::create([
             'name'              => $validated['name'],
             'username'          => $validated['username'],
             'email'             => $validated['email'],
-            'default_password'  => $validated['password'],
             'password'          => $validated['password'],
             'role'              => $validated['role'],
         ]);
+
+        ActivityLog::log('user_created', $newUser->name, 'menambahkan akun user');
 
         return back()->with('success', 'Akun berhasil ditambahkan.');
     }
 
     public function update(Request $request, User $user): RedirectResponse
     {
-        // CATATAN: field "Password Saat Ini" di form Edit User bersifat
-        // read-only dan HANYA untuk referensi visual (menampilkan
-        // default_password yang tersimpan) — field itu tidak punya
-        // atribut "name", jadi tidak pernah ikut dikirim ke server.
-        // Karena itu di sini TIDAK ADA validasi/konfirmasi current_password;
-        // mengganti password (baik akun sendiri maupun akun lain) cukup
-        // dengan mengisi "Password Baru".
+        // F1: admin TIDAK bisa melihat password user (tidak disimpan teks
+        // polos), tetapi bisa MERESET-nya lewat field "Password Baru".
+        // Setiap reset dicatat di Activity Log (mitigasi Repudiation).
 
         $isEditingSelf = $user->id === auth()->id();
 
@@ -123,12 +123,17 @@ class UserManagementController extends Controller
         $user->email    = $validated['email'];
         $user->role     = $validated['role'];
 
-        if (! empty($validated['password'])) {
-            $user->password         = $validated['password']; // otomatis di-hash lewat cast 'hashed'
-            $user->default_password = $validated['password'];
+        $passwordChanged = ! empty($validated['password']);
+        if ($passwordChanged) {
+            $user->password = $validated['password']; // otomatis di-hash lewat cast 'hashed'
         }
 
         $user->save();
+
+        ActivityLog::log('user_updated', $user->name, 'memperbarui akun user');
+        if ($passwordChanged) {
+            ActivityLog::log('user_password_reset', $user->name, 'mereset password user');
+        }
 
         return back()->with('success', 'Akun berhasil diperbarui.');
     }
@@ -139,7 +144,10 @@ class UserManagementController extends Controller
             return back()->with('error', 'Kamu tidak bisa menghapus akunmu sendiri.');
         }
 
+        $deletedName = $user->name;
         $user->delete();
+
+        ActivityLog::log('user_deleted', $deletedName, 'menghapus akun user');
 
         return back()->with('success', 'Akun berhasil dihapus.');
     }
