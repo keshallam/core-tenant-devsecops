@@ -1,0 +1,68 @@
+// ==========================================================================
+//  Grafana Alloy - pengumpul log kontainer CORE Tenant -> Loki
+// ==========================================================================
+
+// 1. Temukan kontainer milik project Docker Compose "core-tenant" saja
+discovery.docker "core_tenant" {
+  host = "unix:///var/run/docker.sock"
+
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=core-tenant"]
+  }
+}
+
+// 2. Beri label yang mudah dibaca: service (core-web/core-app/core-db) & container
+discovery.relabel "core_tenant" {
+  targets = []
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_log_stream"]
+    target_label  = "stream"
+  }
+}
+
+// 3. Baca log stdout/stderr setiap kontainer
+loki.source.docker "core_tenant" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.core_tenant.targets
+  labels        = {"app" = "core-tenant"}
+  relabel_rules = discovery.relabel.core_tenant.rules
+  forward_to    = [loki.process.core_tenant.receiver]
+}
+
+// 4. Log Laravel (core-app) berformat JSON: ambil level sebagai label.
+//    Field lain (event, ip, username) diurai saat query dengan "| json".
+loki.process "core_tenant" {
+  stage.match {
+    selector = "{service=\"core-app\"} |= \"level_name\""
+
+    stage.json {
+      expressions = { level = "level_name" }
+    }
+
+    stage.labels {
+      values = { level = "" }
+    }
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+// 5. Kirim ke Loki
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

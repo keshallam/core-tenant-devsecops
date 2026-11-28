@@ -1,0 +1,21 @@
+apiVersion: 1
+
+# Notifikasi alert dikirim ke Discord. URL webhook diambil dari variabel
+# lingkungan DISCORD_WEBHOOK_URL (docker/observability.env), bukan ditulis di sini.
+contactPoints:
+  - orgId: 1
+    name: discord-keamanan
+    receivers:
+      - uid: discord-keamanan
+        type: discord
+        settings:
+          url: ${DISCORD_WEBHOOK_URL}
+          use_discord_username: false
+
+policies:
+  - orgId: 1
+    receiver: discord-keamanan
+    group_by: ["alertname"]
+    group_wait: 10s
+    group_interval: 1m
+    repeat_interval: 1h

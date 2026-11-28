@@ -17,6 +17,8 @@ services:
     volumes:
       - core_storage:/var/www/html/storage/app:ro
       - ./docker/nginx/certs:/etc/nginx/certs:ro
+      # Folder daftar blokir IP (direktori, agar perubahan berkas langsung terlihat)
+      - ./docker/nginx/blocklist:/etc/nginx/blocklist:ro
     networks:
       net_front: { ipv4_address: 172.20.10.10 }
       net_app:   { ipv4_address: 172.20.20.10 }

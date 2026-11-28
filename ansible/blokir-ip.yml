@@ -1,0 +1,45 @@
+---
+# SOP-01: blokir (atau buka blokir) IP penyerang di Nginx tanpa downtime.
+#   tools\ansible.ps1 -Playbook blokir-ip -Vars "ip=1.2.3.4"
+#   tools\ansible.ps1 -Playbook blokir-ip -Vars "ip=1.2.3.4 aksi=buka"
+- name: Blokir / buka blokir IP di Nginx
+  hosts: localhost
+  gather_facts: false
+  vars:
+    proyek: /project   # folder proyek di-mount ke sini oleh tools/ansible.ps1
+    aksi: blokir
+    blocklist_file: "{{ proyek }}/docker/nginx/blocklist/blocklist.conf"
+  tasks:
+    - name: Validasi input
+      ansible.builtin.assert:
+        that:
+          - ip is defined
+          - ip is match('^[0-9a-fA-F:.]+(/[0-9]{1,3})?$')
+          - aksi in ['blokir', 'buka']
+        fail_msg: 'Gunakan -Vars "ip=1.2.3.4" (opsional: aksi=buka)'
+
+    - name: Perbarui daftar blokir
+      ansible.builtin.lineinfile:
+        path: "{{ blocklist_file }}"
+        line: "deny {{ ip }};"
+        state: "{{ 'present' if aksi == 'blokir' else 'absent' }}"
+        create: true
+        mode: "0644"
+      register: perubahan
+
+    - name: Uji konfigurasi Nginx sebelum dimuat
+      ansible.builtin.command: docker compose exec -T core-web nginx -t
+      args:
+        chdir: "{{ proyek }}"
+      changed_when: false
+
+    - name: Muat ulang Nginx (tanpa memutus koneksi yang berjalan)
+      ansible.builtin.command: docker compose exec -T core-web nginx -s reload
+      args:
+        chdir: "{{ proyek }}"
+      when: perubahan.changed
+      changed_when: true
+
+    - name: Hasil
+      ansible.builtin.debug:
+        msg: "IP {{ ip }} {{ 'DIBLOKIR' if aksi == 'blokir' else 'DIBUKA' }} di Nginx."

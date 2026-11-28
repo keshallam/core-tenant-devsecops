@@ -1,0 +1,53 @@
+---
+# Rilis versi baru core-app dengan pengaman ("build once, deploy many"):
+#  0. image baru SUDAH dibangun di luar playbook (tools/ansible.ps1 menjalankan
+#     `docker compose build core-app` di Windows; di produksi = image dari CI)
+#  1. backup database
+#  2. pastikan titik rollback (core-tenant/app:rollback) ada; tag ini dibuat
+#     oleh tools/ansible.ps1 SEBELUM build, dari image yang sedang berjalan
+#  3. jalankan image baru
+#  4. bila uji kesehatan gagal -> ROLLBACK OTOMATIS
+#
+#  Catatan: build dari dalam kontainer Ansible menghasilkan image yang gagal
+#  start (Illuminate\Foundation\Application not found), sementara build yang
+#  sama dari Windows normal. Karena itu build dipisah dari deploy.
+- name: Rilis aplikasi CORE Tenant
+  hosts: localhost
+  gather_facts: false
+  vars:
+    proyek: /project   # folder proyek di-mount ke sini oleh tools/ansible.ps1
+  tasks:
+    - name: Backup database sebelum rilis
+      ansible.builtin.include_tasks: tasks/backup-db.yml
+
+    - name: Pastikan titik rollback tersedia
+      ansible.builtin.command: docker image inspect core-tenant/app:rollback
+      args:
+        chdir: "{{ proyek }}"
+      changed_when: false
+
+    - name: Rilis versi baru
+      block:
+        - name: Jalankan versi baru
+          ansible.builtin.command: docker compose up -d --no-deps --no-build --force-recreate core-app
+          args:
+            chdir: "{{ proyek }}"
+          changed_when: true
+
+        - name: Uji kesehatan versi baru
+          ansible.builtin.include_tasks: tasks/cek-kesehatan.yml
+
+        - name: Rilis berhasil
+          ansible.builtin.debug:
+            msg: "Rilis berhasil. Bila nanti muncul alert 5xx, jalankan rollback (SOP-02)."
+      rescue:
+        - name: Rilis gagal - mulai rollback otomatis
+          ansible.builtin.debug:
+            msg: "Uji kesehatan GAGAL. Mengembalikan versi sebelumnya..."
+
+        - name: Rollback otomatis
+          ansible.builtin.include_tasks: tasks/rollback-app.yml
+
+        - name: Hentikan playbook dengan status gagal
+          ansible.builtin.fail:
+            msg: "Rilis dibatalkan; versi sebelumnya sudah dipulihkan. Lihat SOP-02."

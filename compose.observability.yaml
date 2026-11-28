@@ -1,0 +1,81 @@
+# ==========================================================================
+#  CORE Tenant - Stack Observability (Centralized Logging + Alerting)
+#
+#  Grafana Alloy  : membaca log semua kontainer project "core-tenant"
+#                   (core-web, core-app, core-db) lewat Docker socket.
+#  Loki           : penyimpanan log terpusat (retensi 7 hari).
+#  Grafana        : dashboard keamanan + aturan alert -> Discord.
+#
+#  Dijalankan TERPISAH dari aplikasi:
+#    docker compose -f compose.observability.yaml up -d
+#  Grafana hanya bisa dibuka dari laptop sendiri: http://127.0.0.1:3000
+# ==========================================================================
+name: core-tenant-observability
+
+services:
+  loki:
+    image: grafana/loki:3.7.9
+    command: ["-config.file=/etc/loki/config.yaml"]
+    volumes:
+      - ./docker/observability/loki/config.yaml:/etc/loki/config.yaml:ro
+      - loki_data:/loki
+    networks: [net_mon]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 384m
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:v1.22.0
+    command:
+      - run
+      - --server.http.listen-addr=127.0.0.1:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./docker/observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      # Akses Docker socket diperlukan untuk membaca log kontainer.
+      # Catatan keamanan: socket ini kuat (setara akses root ke Docker),
+      # karena itu di-mount read-only, Alloy tidak membuka port ke host,
+      # dan tidak tergabung ke jaringan aplikasi.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy_data:/var/lib/alloy/data
+    networks: [net_mon]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    depends_on: [loki]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.2.7
+    env_file: docker/observability.env
+    environment:
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_SECURITY_COOKIE_SAMESITE: "strict"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+    volumes:
+      - ./docker/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"   # hanya dari laptop sendiri, tidak dari jaringan luar
+    networks: [net_mon]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 384m
+    depends_on: [loki]
+    restart: unless-stopped
+
+networks:
+  net_mon:
+    ipam:
+      config:
+        - subnet: 172.20.40.0/24
+
+volumes:
+  loki_data:
+  alloy_data:
+  grafana_data:

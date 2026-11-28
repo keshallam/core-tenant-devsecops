@@ -1,0 +1,214 @@
+# Aturan alert keamanan CORE Tenant (Grafana-managed, sumber data Loki).
+# Catatan: "$$" adalah penulisan "$" literal di berkas provisioning Grafana.
+apiVersion: 1
+groups:
+- orgId: 1
+  name: keamanan-core-tenant
+  folder: CORE Tenant
+  interval: 30s
+  rules:
+  - uid: bruteforce-login
+    title: Brute force login terdeteksi
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: loki
+      model:
+        refId: A
+        expr: sum by (context_ip) (count_over_time({service="core-app"} | json | message="security.login_failed" [5m]))
+        queryType: instant
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 4
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    annotations:
+      summary: 5 kali atau lebih login gagal dari satu IP dalam 5 menit
+      description: IP {{ index $$labels "context_ip" }} gagal login berulang kali. Cek panel Top IP di dashboard, pertimbangkan blokir IP di Nginx (lihat SOP-01).
+    labels:
+      severity: high
+      app: core-tenant
+  - uid: login-lockout
+    title: Akun dikunci karena login gagal berulang
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: loki
+      model:
+        refId: A
+        expr: sum by (context_ip, context_username) (count_over_time({service="core-app"} | json | message="security.login_lockout" [5m]))
+        queryType: instant
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    annotations:
+      summary: Rate limiter login terpicu (lockout)
+      description: Username {{ index $$labels "context_username" }} dari IP {{ index $$labels "context_ip" }} dikunci sementara. Ikuti SOP-01.
+    labels:
+      severity: critical
+      app: core-tenant
+  - uid: http-5xx
+    title: Lonjakan error server (HTTP 5xx)
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: loki
+      model:
+        refId: A
+        expr: sum(count_over_time({service="core-web"} | pattern `<ip> - <_> [<_>] "<method> <path> <_>" <status> <_>` | status=~"5.." [5m]))
+        queryType: instant
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 4
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    annotations:
+      summary: 5 atau lebih respons 5xx dalam 5 menit
+      description: Aplikasi kemungkinan error setelah rilis. Cek log core-app; bila disebabkan rilis baru, lakukan rollback (SOP-02).
+    labels:
+      severity: high
+      app: core-tenant
+  - uid: scanning-404
+    title: Indikasi pemindaian URL (banyak 404)
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: loki
+      model:
+        refId: A
+        expr: sum by (ip) (count_over_time({service="core-web"} | pattern `<ip> - <_> [<_>] "<method> <path> <_>" <status> <_>` | status="404" [5m]))
+        queryType: instant
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 30
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    annotations:
+      summary: Lebih dari 30 respons 404 dari satu IP dalam 5 menit
+      description: IP {{ index $$labels "ip" }} mengakses banyak URL yang tidak ada (kemungkinan scanner otomatis).
+    labels:
+      severity: medium
+      app: core-tenant
+  - uid: rate-limit-429
+    title: Rate limit Nginx sering terpicu (429)
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: loki
+      model:
+        refId: A
+        expr: sum(count_over_time({service="core-web"} | pattern `<ip> - <_> [<_>] "<method> <path> <_>" <status> <_>` | status="429" [5m]))
+        queryType: instant
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 10
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    annotations:
+      summary: Lebih dari 10 respons 429 dalam 5 menit
+      description: Ada klien yang mengirim request terlalu cepat (flooding / brute force).
+    labels:
+      severity: medium
+      app: core-tenant

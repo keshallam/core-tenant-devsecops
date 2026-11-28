@@ -1,0 +1,22 @@
+---
+# Kembalikan core-app ke image yang disimpan sebelum rilis (tag :rollback).
+- name: Pastikan titik rollback (core-tenant/app:rollback) tersedia
+  ansible.builtin.command: docker image inspect core-tenant/app:rollback
+  args:
+    chdir: "{{ proyek }}"
+  changed_when: false
+
+- name: Kembalikan image aplikasi ke versi sebelumnya
+  ansible.builtin.command: docker tag core-tenant/app:rollback core-tenant/app:local
+  args:
+    chdir: "{{ proyek }}"
+  changed_when: true
+
+- name: Jalankan ulang core-app dengan versi sebelumnya
+  ansible.builtin.command: docker compose up -d --no-deps --no-build --force-recreate core-app
+  args:
+    chdir: "{{ proyek }}"
+  changed_when: true
+
+- name: Verifikasi kesehatan setelah rollback
+  ansible.builtin.include_tasks: cek-kesehatan.yml

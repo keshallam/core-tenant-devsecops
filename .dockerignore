@@ -23,3 +23,5 @@ bootstrap/cache/*.php
 .phpunit.cache
 .vscode
 .idea
+
+backups

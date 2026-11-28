@@ -1,0 +1,23 @@
+---
+# Verifikasi aplikasi benar-benar sehat setelah rilis / rollback.
+- name: Tunggu core-app berstatus healthy (HEALTHCHECK Docker)
+  ansible.builtin.command: !unsafe "docker inspect --format '{{.State.Health.Status}}' core-tenant-core-app-1"
+  args:
+    chdir: "{{ proyek }}"
+  register: health
+  until: health.stdout == "healthy"
+  retries: 20
+  delay: 3
+  changed_when: false
+
+- name: Uji fungsional - halaman login lewat Nginx harus HTTP 200
+  ansible.builtin.command: >-
+    docker compose exec -T core-web
+    wget -q --no-check-certificate -O /dev/null https://127.0.0.1:8443/login
+  args:
+    chdir: "{{ proyek }}"
+  register: smoke
+  until: smoke.rc == 0
+  retries: 5
+  delay: 3
+  changed_when: false

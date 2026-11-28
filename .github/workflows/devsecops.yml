@@ -110,7 +110,7 @@ jobs:
       - name: Checkov - Dockerfile & GitHub Actions
         run: |
           docker run --rm -v "$PWD:/tf" bridgecrew/checkov:3.4.8 \
-            -d /tf --framework dockerfile,github_actions --compact
+            -d /tf --framework dockerfile,github_actions,ansible --compact
 
   # ------------------------------------------------------------------
   # 2. Build image - hanya jika semua gate tahap 1 lolos (fail-fast)

@@ -1,0 +1,14 @@
+---
+# SOP-02: kembalikan aplikasi ke versi sebelum rilis terakhir.
+- name: Rollback aplikasi CORE Tenant
+  hosts: localhost
+  gather_facts: false
+  vars:
+    proyek: /project   # folder proyek di-mount ke sini oleh tools/ansible.ps1
+  tasks:
+    - name: Lakukan rollback
+      ansible.builtin.include_tasks: tasks/rollback-app.yml
+
+    - name: Selesai
+      ansible.builtin.debug:
+        msg: "Rollback selesai. core-app kembali ke versi sebelum rilis terakhir dan lolos uji kesehatan."

@@ -1,0 +1,9 @@
+---
+- name: Backup database CORE Tenant
+  hosts: localhost
+  gather_facts: false
+  vars:
+    proyek: /project   # folder proyek di-mount ke sini oleh tools/ansible.ps1
+  tasks:
+    - name: Jalankan backup
+      ansible.builtin.include_tasks: tasks/backup-db.yml

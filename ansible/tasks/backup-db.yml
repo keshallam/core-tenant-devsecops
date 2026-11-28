@@ -1,0 +1,33 @@
+---
+# Backup database MySQL (core-db) ke folder backups/ dengan nama bertanggal.
+# Kredensial TIDAK lewat Ansible: mysqldump memakai variabel lingkungan yang
+# sudah ada di dalam kontainer core-db (dari docker/mysql.env).
+- name: Buat folder backups
+  ansible.builtin.file:
+    path: "{{ proyek }}/backups"
+    state: directory
+    mode: "0750"
+
+- name: Tentukan nama berkas backup
+  ansible.builtin.set_fact:
+    backup_file: "{{ proyek }}/backups/db-{{ lookup('ansible.builtin.pipe', 'date +%Y%m%d-%H%M%S') }}.sql"
+
+- name: Dump database core_tenant
+  ansible.builtin.shell: >-
+    docker compose exec -T core-db sh -c
+    'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --no-tablespaces --routines "$MYSQL_DATABASE"'
+    > {{ backup_file }}
+  args:
+    chdir: "{{ proyek }}"
+    creates: "{{ backup_file }}"
+
+- name: Periksa ukuran berkas backup
+  ansible.builtin.stat:
+    path: "{{ backup_file }}"
+  register: backup_stat
+
+- name: Pastikan backup tidak kosong
+  ansible.builtin.assert:
+    that: backup_stat.stat.size > 1000
+    fail_msg: "Backup terlalu kecil ({{ backup_stat.stat.size }} byte) - periksa core-db"
+    success_msg: "Backup tersimpan: {{ backup_file }} ({{ backup_stat.stat.size }} byte)"
