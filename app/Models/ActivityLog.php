@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class ActivityLog extends Model
 {
@@ -11,6 +12,7 @@ class ActivityLog extends Model
         'type',
         'tenant_name',
         'description',
+        'ip_address',
     ];
 
     public function user()
@@ -22,13 +24,28 @@ class ActivityLog extends Model
      * Helper singkat untuk mencatat aktivitas dari controller manapun:
      *   ActivityLog::log('tenant_created', $tenant->tenant_name);
      */
-    public static function log(string $type, ?string $tenantName = null, ?string $description = null)
+    public static function log(string $type, ?string $tenantName = null, ?string $description = null, bool $writeAppLog = true)
     {
+        $ip = request()->ip();
+
+        // F8: setiap aktivitas juga ditulis ke log aplikasi (terstruktur) agar
+        // terkumpul di Loki/Grafana. $writeAppLog=false bila pemanggil sudah
+        // menulis log sendiri (mis. login gagal) supaya tidak tercatat ganda.
+        if ($writeAppLog) {
+            Log::info('activity.' . $type, [
+                'event'   => $type,
+                'user_id' => auth()->id(),
+                'target'  => $tenantName,
+                'ip'      => $ip,
+            ]);
+        }
+
         return static::create([
             'user_id'     => auth()->id(),
             'type'        => $type,
             'tenant_name' => $tenantName,
             'description' => $description,
+            'ip_address'  => $ip,
         ]);
     }
 
@@ -48,6 +65,12 @@ class ActivityLog extends Model
             'user_updated'        => 'memperbarui akun user',
             'user_password_reset' => 'mereset password user',
             'user_deleted'        => 'menghapus akun user',
+            'user_logout'         => 'logout dari sistem',
+            'login_failed'        => 'gagal login sebagai',
+            'login_lockout'       => 'memicu penguncian login untuk',
+            'tenant_exported'     => 'mengekspor data tenant',
+            'tenant_force_deleted'=> 'menghapus permanen tenant',
+            'document_accessed'   => 'membuka dokumen tenant',
             default           => $this->description ?? 'melakukan aktivitas',
         };
     }
@@ -67,6 +90,12 @@ class ActivityLog extends Model
             'user_updated'        => 'bi-person-gear',
             'user_password_reset' => 'bi-key-fill',
             'user_deleted'        => 'bi-person-x-fill',
+            'user_logout'         => 'bi-box-arrow-right',
+            'login_failed'        => 'bi-shield-exclamation',
+            'login_lockout'       => 'bi-shield-lock-fill',
+            'tenant_exported'     => 'bi-download',
+            'tenant_force_deleted'=> 'bi-trash3-fill',
+            'document_accessed'   => 'bi-file-earmark-lock-fill',
             default           => 'bi-circle-fill',
         };
     }

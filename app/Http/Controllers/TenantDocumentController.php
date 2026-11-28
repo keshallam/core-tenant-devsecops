@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\TenantDocument;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -30,6 +31,13 @@ class TenantDocumentController extends Controller
             'Cache-Control'          => 'private, no-store, max-age=0',
             'X-Content-Type-Options' => 'nosniff',
         ];
+
+        // F8: akses dokumen sensitif (KTP, NPWP, dll.) dicatat untuk audit
+        ActivityLog::log(
+            'document_accessed',
+            optional($document->tenant)->tenant_name,
+            'membuka dokumen ' . $document->document_type
+        );
 
         // ?download=1 -> unduh sebagai lampiran; tanpa parameter -> pratinjau di browser
         $disposition = $request->boolean('download') ? 'attachment' : 'inline';

@@ -72,6 +72,13 @@
                     <option value="tenant_deleted"  {{ $type === 'tenant_deleted'  ? 'selected' : '' }}>Tenant Dihapus</option>
                     <option value="tenant_restored" {{ $type === 'tenant_restored' ? 'selected' : '' }}>Tenant Dipulihkan</option>
                     <option value="user_login"      {{ $type === 'user_login'      ? 'selected' : '' }}>Login</option>
+                    {{-- F8: kejadian keamanan --}}
+                    <option value="login_failed"    {{ $type === 'login_failed'    ? 'selected' : '' }}>Login Gagal</option>
+                    <option value="login_lockout"   {{ $type === 'login_lockout'   ? 'selected' : '' }}>Login Dikunci</option>
+                    <option value="user_password_reset" {{ $type === 'user_password_reset' ? 'selected' : '' }}>Reset Password</option>
+                    <option value="tenant_exported" {{ $type === 'tenant_exported' ? 'selected' : '' }}>Ekspor Data</option>
+                    <option value="document_accessed" {{ $type === 'document_accessed' ? 'selected' : '' }}>Akses Dokumen</option>
+                    <option value="tenant_force_deleted" {{ $type === 'tenant_force_deleted' ? 'selected' : '' }}>Hapus Permanen</option>
                 </select>
             </div>
         </div>
@@ -101,7 +108,7 @@
                     </div>
                     <div class="alp-item-body">
                         <p>
-                            <strong>{{ $activity->user->name ?? 'System' }}</strong>
+                            <strong>{{ $activity->user->name ?? (in_array($activity->type, ['login_failed', 'login_lockout']) ? 'Tidak dikenal' : 'System') }}</strong>
                             <span class="alp-action">{{ $activityLabel[$activity->type] ?? ($activity->description ?? 'melakukan aktivitas') }}</span>
                             @if($activity->tenant_name)
                                 <span class="alp-tenant-chip">{{ $activity->tenant_name }}</span>
@@ -111,6 +118,10 @@
                             {{ $activity->created_at->translatedFormat('d M Y, H:i') }}
                             <i class="bi bi-dot"></i>
                             {{ $activity->created_at->diffForHumans() }}
+                            @if($activity->ip_address)
+                                <i class="bi bi-dot"></i>
+                                <i class="bi bi-globe2"></i> {{ $activity->ip_address }}
+                            @endif
                         </span>
                     </div>
                 </div>

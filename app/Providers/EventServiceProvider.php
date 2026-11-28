@@ -21,6 +21,15 @@ class EventServiceProvider extends ServiceProvider
     ];
 
     /**
+     * F8 (DevSecOps): pencatat kejadian keamanan autentikasi.
+     *
+     * @var array<int, class-string>
+     */
+    protected $subscribe = [
+        \App\Listeners\SecurityEventSubscriber::class,
+    ];
+
+    /**
      * Register any events for your application.
      */
     public function boot(): void

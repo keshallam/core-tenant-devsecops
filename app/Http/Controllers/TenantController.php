@@ -8,6 +8,7 @@ use App\Models\TenantDocument;
 use App\Models\ActivityLog;
 use Illuminate\Support\Facades\DB;
 
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -94,7 +95,10 @@ class TenantController extends Controller
                 break;
         }
 
-        $perPage = $request->input('per_page',20);
+        // F6: batasi per_page ke pilihan yang ada di UI (cegah ?per_page=1000000 -> beban DB/memori)
+        $perPage = in_array((int) $request->input('per_page', 20), [20, 50, 100], true)
+            ? (int) $request->input('per_page')
+            : 20;
         $tenants = $query
                     ->paginate($perPage)
                     ->withQueryString();
@@ -447,7 +451,11 @@ class TenantController extends Controller
             \Storage::disk('local')->delete($document->file_path);
         }
 
+        $tenantName = $tenant->tenant_name;
         $tenant->forceDelete();
+
+        // F8: penghapusan permanen dicatat
+        ActivityLog::log('tenant_force_deleted', $tenantName);
 
         return redirect()
             ->route('tenant.recycle')
@@ -563,8 +571,13 @@ class TenantController extends Controller
     
             // rows
             $rowIndex = 2;
+            // F7: tulis setiap sel sebagai TEKS eksplisit. Sebelumnya fromArray()
+            // membuat nilai yang diawali "=" menjadi rumus Excel (CSV/Formula
+            // Injection), mis. nama tenant "=HYPERLINK(...)".
             foreach ($tenants as $tenant) {
-                $sheet->fromArray($formatRow($tenant), null, 'A' . $rowIndex);
+                foreach (array_values($formatRow($tenant)) as $i => $value) {
+                    $sheet->setCellValueExplicit([$i + 1, $rowIndex], (string) $value, DataType::TYPE_STRING);
+                }
                 $rowIndex++;
             }
     
@@ -574,6 +587,9 @@ class TenantController extends Controller
             }
     
             $writer = new Xlsx($spreadsheet);
+
+            // F8: ekspor data massal dicatat (deteksi eksfiltrasi data)
+            ActivityLog::log('tenant_exported', null, 'mengekspor ' . $tenants->count() . ' data tenant (Excel)');
     
             return response()->streamDownload(function () use ($writer) {
                 $writer->save('php://output');
@@ -596,6 +612,9 @@ class TenantController extends Controller
                 'rows'         => $rows,
             ])->setPaper('a4', 'landscape');
     
+            // F8: ekspor data massal dicatat (deteksi eksfiltrasi data)
+            ActivityLog::log('tenant_exported', null, 'mengekspor ' . $tenants->count() . ' data tenant (PDF)');
+
             return $pdf->download($filename . '.pdf');
         }
     
