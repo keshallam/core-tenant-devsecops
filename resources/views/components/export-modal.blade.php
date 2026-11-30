@@ -290,8 +290,37 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.appendChild(exportOverlay);
     }
 
-    function openExportModal(){
+    /* Mode export ditentukan oleh tombol yang diklik:
+         .btn-export.excel -> modal hanya menampilkan tombol Export Excel
+         .btn-export.pdf   -> modal hanya menampilkan tombol Export PDF
+         .btn-export (tanpa excel/pdf, mis. di dashboard) -> kedua tombol tampil */
+    const exportTitle    = document.getElementById('exportModalTitle');
+    const exportExcelBtn = document.getElementById('exportExcelBtn');
+    const exportPdfBtn   = document.getElementById('exportPdfBtn');
+
+    function setExportMode(mode){
+        const showExcel = mode !== 'pdf';
+        const showPdf   = mode !== 'excel';
+
+        if (exportExcelBtn) exportExcelBtn.style.display = showExcel ? '' : 'none';
+        if (exportPdfBtn) {
+            exportPdfBtn.style.display = showPdf ? '' : 'none';
+            // Bila PDF satu-satunya pilihan, tampilkan sebagai tombol utama
+            exportPdfBtn.classList.toggle('export-btn-primary', mode === 'pdf');
+            exportPdfBtn.classList.toggle('export-btn-outline', mode !== 'pdf');
+        }
+
+        if (exportTitle) {
+            exportTitle.textContent =
+                mode === 'excel' ? 'Export Data Tenant ke Excel' :
+                mode === 'pdf'   ? 'Export Data Tenant ke PDF'   :
+                                   'Export Data Tenant';
+        }
+    }
+
+    function openExportModal(mode){
         if(!exportOverlay) return;
+        setExportMode(mode || 'both');
         exportOverlay.classList.add('show');
         document.body.style.overflow = 'hidden';
     }
@@ -305,7 +334,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.btn-export').forEach(function(btn){
         btn.addEventListener('click', function(e){
             e.preventDefault();
-            openExportModal();
+            const mode = btn.classList.contains('excel') ? 'excel'
+                       : btn.classList.contains('pdf')   ? 'pdf'
+                       : 'both';
+            openExportModal(mode);
         });
     });
 
@@ -418,9 +450,6 @@ document.addEventListener('DOMContentLoaded', function () {
         window.open(EXPORT_URL + '?' + params.toString(), '_blank');
 
     }
-
-    const exportExcelBtn = document.getElementById('exportExcelBtn');
-    const exportPdfBtn   = document.getElementById('exportPdfBtn');
 
     if (exportExcelBtn) exportExcelBtn.addEventListener('click', () => triggerExport('xlsx'));
     if (exportPdfBtn)   exportPdfBtn.addEventListener('click', () => triggerExport('pdf'));
