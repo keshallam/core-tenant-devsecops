@@ -130,6 +130,7 @@ jobs:
           file: docker/Dockerfile
           target: app
           tags: core-tenant/app:${{ github.sha }}
+          build-args: OS_PATCH_REFRESH=${{ github.run_id }}
           outputs: type=docker,dest=/tmp/core-app.tar
           cache-from: type=gha,scope=app
           cache-to: type=gha,mode=max,scope=app
@@ -140,6 +141,7 @@ jobs:
           file: docker/Dockerfile
           target: web
           tags: core-tenant/web:${{ github.sha }}
+          build-args: OS_PATCH_REFRESH=${{ github.run_id }}
           outputs: type=docker,dest=/tmp/core-web.tar
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web

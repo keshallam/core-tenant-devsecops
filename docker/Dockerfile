@@ -54,6 +54,13 @@ COPY docker/php/zz-hardening.ini /usr/local/etc/php/conf.d/zz-hardening.ini
 COPY docker/php/entrypoint.sh /usr/local/bin/entrypoint
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint && chmod 755 /usr/local/bin/entrypoint
 
+# Patch paket OS terbaru di SETIAP build pipeline. Layer apk upgrade di atas bisa
+# diambil dari cache build lama (cache gha), sehingga perbaikan CVE yang baru rilis
+# tidak ikut terpasang. Pipeline mengisi OS_PATCH_REFRESH dengan run_id sehingga
+# hanya layer ini yang dibangun ulang (cepat, +/- 5 detik).
+ARG OS_PATCH_REFRESH=local
+RUN echo "patch OS: ${OS_PATCH_REFRESH}" && apk upgrade --no-cache
+
 # Least privilege: proses berjalan sebagai www-data, bukan root
 USER www-data
 EXPOSE 9000
@@ -84,6 +91,13 @@ RUN apk upgrade --no-cache \
 
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=assets /app/public /var/www/html/public
+
+# Patch paket OS terbaru di SETIAP build pipeline. Layer apk upgrade di atas bisa
+# diambil dari cache build lama (cache gha), sehingga perbaikan CVE yang baru rilis
+# tidak ikut terpasang. Pipeline mengisi OS_PATCH_REFRESH dengan run_id sehingga
+# hanya layer ini yang dibangun ulang (cepat, +/- 5 detik).
+ARG OS_PATCH_REFRESH=local
+RUN echo "patch OS: ${OS_PATCH_REFRESH}" && apk upgrade --no-cache
 
 # Least privilege: Nginx berjalan sebagai UID 101, bukan root
 USER 101
