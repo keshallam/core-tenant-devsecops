@@ -20,4 +20,7 @@ ENV ANSIBLE_HOST_KEY_CHECKING=True \
 
 WORKDIR /project
 HEALTHCHECK NONE
+# Sengaja tanpa USER non-root: kontainer alat sekali-jalan (--rm) yang harus memakai
+# Docker socket (root:root di Docker Desktop). Risiko dicatat di threat model (#40).
+# nosemgrep: missing-user-entrypoint
 ENTRYPOINT ["ansible-playbook", "-i", "localhost,", "-c", "local"]
