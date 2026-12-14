@@ -27,3 +27,17 @@ CVE-2026-48019 exp:2027-02-28
 CVE-2026-108357 exp:2027-02-28
 CVE-2026-108358 exp:2027-02-28
 CVE-2026-108359 exp:2027-02-28
+
+# --- laravel/framework 10.50.4 (ditambahkan 2026-12-14) --------------------
+# CVE-2026-142610: validasi numerik dengan eksponen ekstrem menghabiskan sumber daya (DoS).
+# CVE-2026-142612: DoS lewat body JSON yang dibuat khusus.
+# Alasan  : perbaikan hanya ada di Laravel 12.74 / 13.x; cabang 10.x sudah EOL dan
+#           upgrade mayor di luar cakupan proyek (temuan F10). Dampak: ketersediaan
+#           (DoS), bukan kebocoran/perubahan data.
+# Mitigasi: rate limit Nginx 10 r/s per IP (login 10 r/mnt); batas PHP
+#           memory_limit 256M & max_execution_time 60 dtk (docker/php/zz-hardening.ini)
+#           membatasi dampak per request; mem_limit kontainer core-app 512m;
+#           lonjakan error/429 memicu alert Grafana -> SOP-02/SOP-04.
+# Rencana : upgrade ke Laravel 12 dicatat sebagai pekerjaan lanjutan.
+CVE-2026-142610 exp:2027-02-28
+CVE-2026-142612 exp:2027-02-28
