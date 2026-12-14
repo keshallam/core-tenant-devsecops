@@ -94,6 +94,24 @@ Image alat Ansible dibangun sekali: `docker build -t core-tenant/ansible:local d
 
 ---
 
+## SOP-05 — Alert IDS Suricata (serangan jaringan / aplikasi web)
+
+Pemicu: alert Grafana **"IDS Suricata mendeteksi serangan jaringan"** (Discord).
+
+1. **Triase (5 menit):** Grafana Explore → `{service="core-ids-log"} |= "\"event_type\":\"alert\"" | json`
+   → catat `alert_signature`, `src_ip`, `dest_port`. Atau di terminal:
+   `docker compose --profile ids exec core-ids tail -n 50 /var/log/suricata/fast.log`.
+2. **Klasifikasi:**
+   - `RECON` (port scan, User-Agent pemindai) → severity **sedang**.
+   - `WEB` (SQLi, XSS, traversal, `.env`, web shell) → severity **tinggi**; cek log Nginx & Laravel
+     apakah request mendapat respons 200 (berhasil) atau 4xx/redirect (gagal).
+   - `POLICY` (login lewat HTTP) → edukasi pengguna; pastikan redirect HTTPS bekerja.
+3. **Penahanan:** bila sumbernya IP luar dan berulang → blokir:
+   `tools\ansible.ps1 -Playbook blokir-ip -Vars "ip=<src_ip>"` (lihat SOP-01).
+   Di Docker Desktop seluruh akses dari laptop terlihat sebagai IP gateway — jangan blokir IP gateway.
+4. **Verifikasi:** ulangi query; alert berhenti bertambah.
+5. **Catat** di catatan pasca-insiden (bagian 5).
+
 ## 4. Backup sebelum tindakan berisiko
 
 ```powershell
@@ -183,3 +201,4 @@ Format yang diisi untuk setiap insiden:
   alert tidak ditanggapi.
 - Ambang alert 5xx (`> 4` dalam 5 menit) lambat untuk trafik rendah (lihat PI-01).
 - Tidak ada monitoring metrik resource (CPU, memori, disk), sehingga insiden PI-03 tidak terdeteksi alert.
+- IDS Suricata hanya melihat isi lalu lintas HTTP (port 80/8080). Isi HTTPS (443) terenkripsi, sehingga untuk 443 hanya metadata koneksi yang terlihat; serangan aplikasi lewat HTTPS dideteksi lewat log Nginx/Laravel dan alert Grafana lainnya.

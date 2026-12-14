@@ -212,3 +212,44 @@ groups:
     labels:
       severity: medium
       app: core-tenant
+  - uid: ids-suricata-alert
+    title: IDS Suricata mendeteksi serangan jaringan
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: loki
+      model:
+        refId: A
+        expr: sum by (alert_signature, src_ip) (count_over_time({service="core-ids-log"} |= `"event_type":"alert"` | json [5m]))
+        queryType: instant
+        instant: true
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: reduce
+        expression: A
+        reducer: last
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    annotations:
+      summary: Suricata mendeteksi lalu lintas berbahaya ke core-web
+      description: '{{ index $$labels "alert_signature" }} dari IP {{ index $$labels "src_ip" }}. Cek Explore Loki {service="core-ids-log"}, pertimbangkan blokir IP (SOP-05).'
+    labels:
+      severity: high
+      app: core-tenant

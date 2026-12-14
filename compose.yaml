@@ -11,9 +11,12 @@ services:
       dockerfile: docker/Dockerfile
       target: web
     image: core-tenant/web:local
+    # Aturan port (firewall level Docker): hanya 80/443 yang dibuka, dan hanya
+    # di 127.0.0.1 (laptop sendiri) - tidak bisa dijangkau perangkat lain di LAN.
+    # 9000 (PHP-FPM) dan 3306 (MySQL) sengaja TIDAK dipublikasikan.
     ports:
-      - "80:8080"     # HTTP  -> redirect ke HTTPS
-      - "443:8443"    # HTTPS (TB1)
+      - "127.0.0.1:80:8080"     # HTTP  -> redirect ke HTTPS
+      - "127.0.0.1:443:8443"    # HTTPS (TB1)
     volumes:
       - core_storage:/var/www/html/storage/app:ro
       - ./docker/nginx/certs:/etc/nginx/certs:ro
@@ -72,6 +75,51 @@ services:
     mem_limit: 768m
     restart: unless-stopped
 
+  # ------------------------------------------------------------------------
+  # IDS (Intrusion Detection System) - Suricata
+  # Sensor dipasang di network namespace core-web, sehingga melihat semua
+  # lalu lintas yang masuk ke aplikasi (TB1) dan keluar ke core-app (TB2).
+  # Ruleset buatan sendiri: docker/suricata/core-tenant.rules
+  # Alert -> stdout (EVE JSON) -> Grafana Alloy -> Loki -> alert Grafana/Discord.
+  # Profil "ids": tidak ikut berjalan di pipeline CI; nyalakan dengan
+  #   docker compose --profile ids up -d core-ids core-ids-log
+  # ------------------------------------------------------------------------
+  core-ids:
+    image: jasonish/suricata:7.0
+    profiles: ["ids"]
+    network_mode: "service:core-web"
+    depends_on: [core-web]
+    # Konfigurasi & rules di-mount ke /config (read-only). Tidak di /etc/suricata,
+    # karena entrypoint image melakukan chown pada /etc/suricata dan gagal pada
+    # mount read-only.
+    command: ["-c", "/config/suricata.yaml", "--pcap=any"]
+    volumes:
+      - ./docker/suricata:/config:ro
+      - ids_logs:/var/log/suricata
+    # Hanya kapabilitas yang dibutuhkan untuk menangkap paket (mode pasif/IDS)
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    restart: unless-stopped
+
+  # Pengirim log IDS: Suricata berjalan sebagai user non-root dan tidak boleh
+  # menulis ke stdout kontainer, jadi eve.json dibaca oleh kontainer kecil ini
+  # lalu dicetak ke stdout -> dikumpulkan Grafana Alloy (service="core-ids-log").
+  core-ids-log:
+    image: busybox:1.36
+    profiles: ["ids"]
+    depends_on: [core-ids]
+    command: ["tail", "-F", "-n", "0", "/var/log/suricata/eve.json"]
+    volumes:
+      - ids_logs:/var/log/suricata:ro
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [DAC_READ_SEARCH]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 32m
+    restart: unless-stopped
+
 networks:
   net_front:
     ipam: { config: [{ subnet: 172.20.10.0/24 }] }
@@ -84,3 +132,4 @@ networks:
 volumes:
   core_storage:
   core_dbdata:
+  ids_logs:
